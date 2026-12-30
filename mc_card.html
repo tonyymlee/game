@@ -315,7 +315,7 @@
   .barcode-box {
     background: #ffffff;
     border-radius: 8px;
-    padding: 8px 10px 6px;
+    padding: 8px 4px 6px;
     text-align: center;
     cursor: pointer;
     border: 1px solid #cbd5e1;
@@ -646,7 +646,7 @@
       background: #ffffff;
       border: 1px solid #cbd5e1;
       border-radius: 4px;
-      padding: 4px 6px 2px;
+      padding: 4px 2px 2px;
       text-align: center;
       margin-top: 2px;
     }
@@ -756,8 +756,8 @@
     </div>
     <div class="range-row">
       <span>條碼寬度</span>
-      <input type="range" id="scanWidthSlider" min="180" max="420" value="300" />
-      <span id="scanWidthVal">300px</span>
+      <input type="range" id="scanWidthSlider" min="180" max="460" value="348" />
+      <span id="scanWidthVal">348px</span>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
       <button class="btn btn-primary" style="flex:1" id="toggleWhiteBtn">純白防反光背景：開</button>
@@ -1046,7 +1046,7 @@
   function renderBarcodeSvg(svgEl, text, barHeight) {
     const pattern = encodeCode128B(text);
     if (!pattern) return false;
-    const quiet = 10;
+    const quiet = 1;
     let totalWidth = quiet * 2;
     for (let i = 0; i < pattern.length; i++) totalWidth += parseInt(pattern[i], 10);
     svgEl.setAttribute("viewBox", `0 0 ${totalWidth} ${barHeight}`);
