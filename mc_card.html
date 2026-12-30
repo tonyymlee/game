@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<html lang="zh-Hant"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>我的世界：地下城 Arcade — 全 152 張中文圖鑑與條碼掃描器</title>
 <style>
   :root {
@@ -692,9 +691,9 @@
     </div>
 
     <div class="controls">
-      <input type="text" id="searchInput" placeholder="搜尋編號（支援多張如 1,2,3 或 1-5）、中文名、英文名或條碼" />
+      <input type="text" id="searchInput" placeholder="搜尋編號（支援多張如 1,2,3 或 1-5）、中文名、英文名或條碼">
       <select id="sortSelect">
-        <option value="rating-desc" selected>排序：稀有度 / TOP 排行</option>
+        <option value="rating-desc" selected="">排序：稀有度 / TOP 排行</option>
         <option value="id-asc">排序：編號升序 (1→144)</option>
         <option value="id-desc">排序：編號降序 (144→1)</option>
         <option value="name-asc">排序：名稱 (A→Z)</option>
@@ -724,23 +723,339 @@
   </header>
 
   <div class="stats">
-    <span id="countInfo">顯示 152 / 152 張</span>
+    <span id="countInfo">顯示 7 / 152 張（已擁有 6 張）</span>
     <span>提示：點擊卡片圖片可上傳實體相片（自動保存在此裝置）；點擊條碼可開啟全白防反光掃描模式。</span>
   </div>
 
-  <div class="combo-bar" id="comboBar" style="display:none;">
+  <div class="combo-bar" id="comboBar" style="display: block;">
     <div class="combo-bar-header">
       <strong style="font-size:0.9rem;">已儲存組合（點擊組合快速篩選）</strong>
-      <button class="btn btn-sm" id="clearComboFilterBtn" style="display:none;">取消組合篩選</button>
+      <button class="btn btn-sm" id="clearComboFilterBtn" style="display: inline-block;">取消組合篩選</button>
     </div>
-    <div class="combo-list" id="comboList"></div>
+    <div class="combo-list" id="comboList"><div class="combo-chip active">
+        <span style="cursor:pointer; font-weight:600;" data-select-combo="combo-1798434328451">BestTeam (7)</span>
+        <button title="編輯此組合" style="color:#7dd3fc; font-weight:600;" data-edit-combo="combo-1798434328451">編輯</button>
+        <button title="刪除此組合" data-del-combo="combo-1798434328451">x</button>
+      </div><div class="combo-chip">
+        <span style="cursor:pointer; font-weight:600;" data-select-combo="combo-1798434384505">BestTeam (2)</span>
+        <button title="編輯此組合" style="color:#7dd3fc; font-weight:600;" data-edit-combo="combo-1798434384505">編輯</button>
+        <button title="刪除此組合" data-del-combo="combo-1798434384505">x</button>
+      </div></div>
   </div>
 
-  <div class="grid" id="cardGrid"></div>
+  <div class="grid" id="cardGrid"><div class="card top1">
+        <div class="photo-wrap" data-upload="144">
+          <img src="https://minecraft.wiki/images/MCD_Chicken_Jockey.png" alt="雞騎士（傳奇）" loading="lazy" referrerpolicy="no-referrer">
+          <div class="photo-fallback" style="display:none;">
+            <div class="fb-title">雞騎士（傳奇）</div>
+            <div class="fb-sub">Chicken Jockey (Legendary)</div>
+            <div class="fb-hint">點擊上傳實物相片</div>
+          </div>
+          <span class="badge-id">#144</span>
+          <span class="badge-top">TOP 1 傳奇</span>
+          <span class="badge-cat cat-pet">寵物 Pet</span>
+        </div>
+        <div class="card-body">
+          <div class="name-row">
+            <div>
+              <h3 class="card-name">雞騎士（傳奇）</h3>
+              <p class="card-en">Chicken Jockey (Legendary)</p>
+            </div>
+            <div class="card-badges-right">
+              <button class="btn btn-sm btn-owned" data-own="144">
+                已擁有
+              </button>
+              <button class="btn btn-sm " data-fav="144">
+                收藏
+              </button>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span>系列：S5</span>
+            <span class="rating-label">傳奇 Legendary</span>
+          </div>
+          
+            <div class="barcode-box" data-scan="144" title="點擊開啟全白防反光掃描模式">
+              <svg id="bc-144" viewBox="0 0 143 42" preserveAspectRatio="none"><rect x="0" y="0" width="143" height="42" fill="#ffffff"></rect><rect x="10" y="0" width="2" height="42" fill="#000000"></rect><rect x="13" y="0" width="1" height="42" fill="#000000"></rect><rect x="16" y="0" width="1" height="42" fill="#000000"></rect><rect x="21" y="0" width="1" height="42" fill="#000000"></rect><rect x="23" y="0" width="2" height="42" fill="#000000"></rect><rect x="27" y="0" width="1" height="42" fill="#000000"></rect><rect x="32" y="0" width="2" height="42" fill="#000000"></rect><rect x="36" y="0" width="1" height="42" fill="#000000"></rect><rect x="39" y="0" width="3" height="42" fill="#000000"></rect><rect x="43" y="0" width="2" height="42" fill="#000000"></rect><rect x="47" y="0" width="3" height="42" fill="#000000"></rect><rect x="52" y="0" width="1" height="42" fill="#000000"></rect><rect x="54" y="0" width="1" height="42" fill="#000000"></rect><rect x="59" y="0" width="2" height="42" fill="#000000"></rect><rect x="63" y="0" width="1" height="42" fill="#000000"></rect><rect x="65" y="0" width="1" height="42" fill="#000000"></rect><rect x="68" y="0" width="3" height="42" fill="#000000"></rect><rect x="72" y="0" width="2" height="42" fill="#000000"></rect><rect x="76" y="0" width="1" height="42" fill="#000000"></rect><rect x="79" y="0" width="3" height="42" fill="#000000"></rect><rect x="83" y="0" width="2" height="42" fill="#000000"></rect><rect x="87" y="0" width="1" height="42" fill="#000000"></rect><rect x="90" y="0" width="3" height="42" fill="#000000"></rect><rect x="94" y="0" width="2" height="42" fill="#000000"></rect><rect x="98" y="0" width="1" height="42" fill="#000000"></rect><rect x="101" y="0" width="3" height="42" fill="#000000"></rect><rect x="105" y="0" width="2" height="42" fill="#000000"></rect><rect x="109" y="0" width="2" height="42" fill="#000000"></rect><rect x="112" y="0" width="3" height="42" fill="#000000"></rect><rect x="118" y="0" width="1" height="42" fill="#000000"></rect><rect x="120" y="0" width="2" height="42" fill="#000000"></rect><rect x="125" y="0" width="3" height="42" fill="#000000"></rect><rect x="129" y="0" width="1" height="42" fill="#000000"></rect><rect x="131" y="0" width="2" height="42" fill="#000000"></rect></svg>
+              <div class="barcode-text">e42j0000</div>
+            </div>
+          
+          <div class="card-actions">
+            <button class="btn btn-sm" data-upload="144">上傳相片</button>
+            <a class="btn btn-sm" style="text-decoration:none;" href="https://www.google.com/search?tbm=isch&amp;q=Minecraft%20Dungeons%20Arcade%20Chicken%20Jockey%20(Legendary)%20card" target="_blank" rel="noopener noreferrer">搜尋網圖</a>
+            <button class="btn btn-sm " data-toggle-combo="144">加入組合</button>
+            <button class="btn btn-sm" data-edit="144">編輯</button>
+          </div>
+        </div>
+      </div><div class="card top-rare">
+        <div class="photo-wrap" data-upload="143">
+          <img src="https://minecraft.wiki/images/MCD_Fuego.png" alt="富埃戈（英雄）" loading="lazy" referrerpolicy="no-referrer">
+          <div class="photo-fallback" style="display:none;">
+            <div class="fb-title">富埃戈（英雄）</div>
+            <div class="fb-sub">Fuego (Hero)</div>
+            <div class="fb-hint">點擊上傳實物相片</div>
+          </div>
+          <span class="badge-id">#143</span>
+          <span class="badge-top">TOP 2</span>
+          <span class="badge-cat cat-hero">英雄 Hero</span>
+        </div>
+        <div class="card-body">
+          <div class="name-row">
+            <div>
+              <h3 class="card-name">富埃戈（英雄）</h3>
+              <p class="card-en">Fuego (Hero)</p>
+            </div>
+            <div class="card-badges-right">
+              <button class="btn btn-sm " data-own="143">
+                標記擁有
+              </button>
+              <button class="btn btn-sm " data-fav="143">
+                收藏
+              </button>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span>系列：S4/S5</span>
+            <span class="rating-label">TOP 2 稀有</span>
+          </div>
+          
+            <div class="barcode-box" data-scan="143" title="點擊開啟全白防反光掃描模式">
+              <svg id="bc-143" viewBox="0 0 143 42" preserveAspectRatio="none"><rect x="0" y="0" width="143" height="42" fill="#ffffff"></rect><rect x="10" y="0" width="2" height="42" fill="#000000"></rect><rect x="13" y="0" width="1" height="42" fill="#000000"></rect><rect x="16" y="0" width="1" height="42" fill="#000000"></rect><rect x="21" y="0" width="1" height="42" fill="#000000"></rect><rect x="26" y="0" width="1" height="42" fill="#000000"></rect><rect x="29" y="0" width="2" height="42" fill="#000000"></rect><rect x="32" y="0" width="1" height="42" fill="#000000"></rect><rect x="35" y="0" width="3" height="42" fill="#000000"></rect><rect x="39" y="0" width="2" height="42" fill="#000000"></rect><rect x="43" y="0" width="2" height="42" fill="#000000"></rect><rect x="47" y="0" width="3" height="42" fill="#000000"></rect><rect x="52" y="0" width="1" height="42" fill="#000000"></rect><rect x="54" y="0" width="1" height="42" fill="#000000"></rect><rect x="59" y="0" width="2" height="42" fill="#000000"></rect><rect x="62" y="0" width="1" height="42" fill="#000000"></rect><rect x="65" y="0" width="1" height="42" fill="#000000"></rect><rect x="68" y="0" width="3" height="42" fill="#000000"></rect><rect x="73" y="0" width="2" height="42" fill="#000000"></rect><rect x="76" y="0" width="1" height="42" fill="#000000"></rect><rect x="79" y="0" width="3" height="42" fill="#000000"></rect><rect x="83" y="0" width="2" height="42" fill="#000000"></rect><rect x="87" y="0" width="1" height="42" fill="#000000"></rect><rect x="90" y="0" width="3" height="42" fill="#000000"></rect><rect x="94" y="0" width="2" height="42" fill="#000000"></rect><rect x="98" y="0" width="1" height="42" fill="#000000"></rect><rect x="101" y="0" width="3" height="42" fill="#000000"></rect><rect x="105" y="0" width="2" height="42" fill="#000000"></rect><rect x="109" y="0" width="1" height="42" fill="#000000"></rect><rect x="113" y="0" width="2" height="42" fill="#000000"></rect><rect x="116" y="0" width="3" height="42" fill="#000000"></rect><rect x="120" y="0" width="2" height="42" fill="#000000"></rect><rect x="125" y="0" width="3" height="42" fill="#000000"></rect><rect x="129" y="0" width="1" height="42" fill="#000000"></rect><rect x="131" y="0" width="2" height="42" fill="#000000"></rect></svg>
+              <div class="barcode-text">d02i1000</div>
+            </div>
+          
+          <div class="card-actions">
+            <button class="btn btn-sm" data-upload="143">上傳相片</button>
+            <a class="btn btn-sm" style="text-decoration:none;" href="https://www.google.com/search?tbm=isch&amp;q=Minecraft%20Dungeons%20Arcade%20Fuego%20(Hero)%20card" target="_blank" rel="noopener noreferrer">搜尋網圖</a>
+            <button class="btn btn-sm " data-toggle-combo="143">加入組合</button>
+            <button class="btn btn-sm" data-edit="143">編輯</button>
+          </div>
+        </div>
+      </div><div class="card top-rare">
+        <div class="photo-wrap" data-upload="98">
+          <img src="https://minecraft.wiki/images/MCD_Iron_Golem.png" alt="鐵傀儡" loading="lazy" referrerpolicy="no-referrer">
+          <div class="photo-fallback" style="display:none;">
+            <div class="fb-title">鐵傀儡</div>
+            <div class="fb-sub">Iron Golem</div>
+            <div class="fb-hint">點擊上傳實物相片</div>
+          </div>
+          <span class="badge-id">#98</span>
+          <span class="badge-top">TOP 5</span>
+          <span class="badge-cat cat-pet">寵物 Pet</span>
+        </div>
+        <div class="card-body">
+          <div class="name-row">
+            <div>
+              <h3 class="card-name">鐵傀儡</h3>
+              <p class="card-en">Iron Golem</p>
+            </div>
+            <div class="card-badges-right">
+              <button class="btn btn-sm btn-owned" data-own="98">
+                已擁有
+              </button>
+              <button class="btn btn-sm " data-fav="98">
+                收藏
+              </button>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span>系列：S2</span>
+            <span class="rating-label">TOP 5 稀有</span>
+          </div>
+          
+            <div class="barcode-box" data-scan="98" title="點擊開啟全白防反光掃描模式">
+              <svg id="bc-98" viewBox="0 0 143 42" preserveAspectRatio="none"><rect x="0" y="0" width="143" height="42" fill="#ffffff"></rect><rect x="10" y="0" width="2" height="42" fill="#000000"></rect><rect x="13" y="0" width="1" height="42" fill="#000000"></rect><rect x="16" y="0" width="1" height="42" fill="#000000"></rect><rect x="21" y="0" width="1" height="42" fill="#000000"></rect><rect x="24" y="0" width="1" height="42" fill="#000000"></rect><rect x="29" y="0" width="2" height="42" fill="#000000"></rect><rect x="32" y="0" width="2" height="42" fill="#000000"></rect><rect x="36" y="0" width="1" height="42" fill="#000000"></rect><rect x="39" y="0" width="3" height="42" fill="#000000"></rect><rect x="43" y="0" width="1" height="42" fill="#000000"></rect><rect x="46" y="0" width="3" height="42" fill="#000000"></rect><rect x="51" y="0" width="2" height="42" fill="#000000"></rect><rect x="54" y="0" width="2" height="42" fill="#000000"></rect><rect x="57" y="0" width="4" height="42" fill="#000000"></rect><rect x="62" y="0" width="2" height="42" fill="#000000"></rect><rect x="65" y="0" width="1" height="42" fill="#000000"></rect><rect x="68" y="0" width="3" height="42" fill="#000000"></rect><rect x="72" y="0" width="2" height="42" fill="#000000"></rect><rect x="76" y="0" width="1" height="42" fill="#000000"></rect><rect x="79" y="0" width="3" height="42" fill="#000000"></rect><rect x="83" y="0" width="2" height="42" fill="#000000"></rect><rect x="87" y="0" width="1" height="42" fill="#000000"></rect><rect x="90" y="0" width="3" height="42" fill="#000000"></rect><rect x="94" y="0" width="2" height="42" fill="#000000"></rect><rect x="98" y="0" width="1" height="42" fill="#000000"></rect><rect x="101" y="0" width="3" height="42" fill="#000000"></rect><rect x="105" y="0" width="2" height="42" fill="#000000"></rect><rect x="109" y="0" width="1" height="42" fill="#000000"></rect><rect x="112" y="0" width="2" height="42" fill="#000000"></rect><rect x="117" y="0" width="1" height="42" fill="#000000"></rect><rect x="120" y="0" width="2" height="42" fill="#000000"></rect><rect x="125" y="0" width="3" height="42" fill="#000000"></rect><rect x="129" y="0" width="1" height="42" fill="#000000"></rect><rect x="131" y="0" width="2" height="42" fill="#000000"></rect></svg>
+              <div class="barcode-text">b41z0000</div>
+            </div>
+          
+          <div class="card-actions">
+            <button class="btn btn-sm" data-upload="98">上傳相片</button>
+            <a class="btn btn-sm" style="text-decoration:none;" href="https://www.google.com/search?tbm=isch&amp;q=Minecraft%20Dungeons%20Arcade%20Iron%20Golem%20card" target="_blank" rel="noopener noreferrer">搜尋網圖</a>
+            <button class="btn btn-sm " data-toggle-combo="98">加入組合</button>
+            <button class="btn btn-sm" data-edit="98">編輯</button>
+          </div>
+        </div>
+      </div><div class="card">
+        <div class="photo-wrap" data-upload="76">
+          <img src="https://minecraft.wiki/images/MCD_Eye_of_the_Guardian.png" alt="守衛者之眼" loading="lazy" referrerpolicy="no-referrer">
+          <div class="photo-fallback" style="display:none;">
+            <div class="fb-title">守衛者之眼</div>
+            <div class="fb-sub">Eye of the Guardian</div>
+            <div class="fb-hint">點擊上傳實物相片</div>
+          </div>
+          <span class="badge-id">#76</span>
+          
+          <span class="badge-cat cat-range">遠程 Range</span>
+        </div>
+        <div class="card-body">
+          <div class="name-row">
+            <div>
+              <h3 class="card-name">守衛者之眼</h3>
+              <p class="card-en">Eye of the Guardian</p>
+            </div>
+            <div class="card-badges-right">
+              <button class="btn btn-sm btn-owned" data-own="76">
+                已擁有
+              </button>
+              <button class="btn btn-sm " data-fav="76">
+                收藏
+              </button>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span>系列：S2</span>
+            <span class="rating-label">五星 5/5</span>
+          </div>
+          
+            <div class="barcode-box" data-scan="76" title="點擊開啟全白防反光掃描模式">
+              <svg id="bc-76" viewBox="0 0 143 42" preserveAspectRatio="none"><rect x="0" y="0" width="143" height="42" fill="#ffffff"></rect><rect x="10" y="0" width="2" height="42" fill="#000000"></rect><rect x="13" y="0" width="1" height="42" fill="#000000"></rect><rect x="16" y="0" width="1" height="42" fill="#000000"></rect><rect x="21" y="0" width="1" height="42" fill="#000000"></rect><rect x="24" y="0" width="1" height="42" fill="#000000"></rect><rect x="29" y="0" width="2" height="42" fill="#000000"></rect><rect x="32" y="0" width="1" height="42" fill="#000000"></rect><rect x="35" y="0" width="3" height="42" fill="#000000"></rect><rect x="40" y="0" width="2" height="42" fill="#000000"></rect><rect x="43" y="0" width="1" height="42" fill="#000000"></rect><rect x="46" y="0" width="3" height="42" fill="#000000"></rect><rect x="51" y="0" width="2" height="42" fill="#000000"></rect><rect x="54" y="0" width="1" height="42" fill="#000000"></rect><rect x="59" y="0" width="1" height="42" fill="#000000"></rect><rect x="62" y="0" width="2" height="42" fill="#000000"></rect><rect x="65" y="0" width="1" height="42" fill="#000000"></rect><rect x="68" y="0" width="3" height="42" fill="#000000"></rect><rect x="72" y="0" width="2" height="42" fill="#000000"></rect><rect x="76" y="0" width="1" height="42" fill="#000000"></rect><rect x="79" y="0" width="3" height="42" fill="#000000"></rect><rect x="83" y="0" width="2" height="42" fill="#000000"></rect><rect x="87" y="0" width="1" height="42" fill="#000000"></rect><rect x="90" y="0" width="3" height="42" fill="#000000"></rect><rect x="94" y="0" width="2" height="42" fill="#000000"></rect><rect x="98" y="0" width="1" height="42" fill="#000000"></rect><rect x="101" y="0" width="3" height="42" fill="#000000"></rect><rect x="105" y="0" width="2" height="42" fill="#000000"></rect><rect x="109" y="0" width="1" height="42" fill="#000000"></rect><rect x="112" y="0" width="3" height="42" fill="#000000"></rect><rect x="116" y="0" width="2" height="42" fill="#000000"></rect><rect x="120" y="0" width="2" height="42" fill="#000000"></rect><rect x="125" y="0" width="3" height="42" fill="#000000"></rect><rect x="129" y="0" width="1" height="42" fill="#000000"></rect><rect x="131" y="0" width="2" height="42" fill="#000000"></rect></svg>
+              <div class="barcode-text">b11d0000</div>
+            </div>
+          
+          <div class="card-actions">
+            <button class="btn btn-sm" data-upload="76">上傳相片</button>
+            <a class="btn btn-sm" style="text-decoration:none;" href="https://www.google.com/search?tbm=isch&amp;q=Minecraft%20Dungeons%20Arcade%20Eye%20of%20the%20Guardian%20card" target="_blank" rel="noopener noreferrer">搜尋網圖</a>
+            <button class="btn btn-sm " data-toggle-combo="76">加入組合</button>
+            <button class="btn btn-sm" data-edit="76">編輯</button>
+          </div>
+        </div>
+      </div><div class="card">
+        <div class="photo-wrap" data-upload="CN-1">
+          <img src="https://minecraft.wiki/images/MCD_Fighter's_Bindings.png" alt="戰士之縛" loading="lazy" referrerpolicy="no-referrer">
+          <div class="photo-fallback" style="display:none;">
+            <div class="fb-title">戰士之縛</div>
+            <div class="fb-sub">Fighter's Bindings</div>
+            <div class="fb-hint">點擊上傳實物相片</div>
+          </div>
+          <span class="badge-id">#CN-1</span>
+          
+          <span class="badge-cat cat-melee">近戰 Melee</span>
+        </div>
+        <div class="card-body">
+          <div class="name-row">
+            <div>
+              <h3 class="card-name">戰士之縛</h3>
+              <p class="card-en">Fighter's Bindings</p>
+            </div>
+            <div class="card-badges-right">
+              <button class="btn btn-sm btn-owned" data-own="CN-1">
+                已擁有
+              </button>
+              <button class="btn btn-sm " data-fav="CN-1">
+                收藏
+              </button>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span>系列：CN S5</span>
+            <span class="rating-label">五星 5/5</span>
+          </div>
+          
+            <div class="barcode-missing">
+              尚未填入背面 8 位元條碼<br>
+              <button class="btn btn-sm btn-primary" style="margin-top:6px;" data-edit="CN-1">填入背面條碼</button>
+            </div>
+          
+          <div class="card-actions">
+            <button class="btn btn-sm" data-upload="CN-1">上傳相片</button>
+            <a class="btn btn-sm" style="text-decoration:none;" href="https://www.google.com/search?tbm=isch&amp;q=Minecraft%20Dungeons%20Arcade%20Fighter's%20Bindings%20card" target="_blank" rel="noopener noreferrer">搜尋網圖</a>
+            <button class="btn btn-sm " data-toggle-combo="CN-1">加入組合</button>
+            <button class="btn btn-sm" data-edit="CN-1">編輯</button>
+          </div>
+        </div>
+      </div><div class="card">
+        <div class="photo-wrap" data-upload="CN-2">
+          <img src="https://minecraft.wiki/images/MCD_Curious_Armor.png" alt="奇特盔甲" loading="lazy" referrerpolicy="no-referrer">
+          <div class="photo-fallback" style="display:none;">
+            <div class="fb-title">奇特盔甲</div>
+            <div class="fb-sub">Curious Armor</div>
+            <div class="fb-hint">點擊上傳實物相片</div>
+          </div>
+          <span class="badge-id">#CN-2</span>
+          
+          <span class="badge-cat cat-armor">盔甲 Armor</span>
+        </div>
+        <div class="card-body">
+          <div class="name-row">
+            <div>
+              <h3 class="card-name">奇特盔甲</h3>
+              <p class="card-en">Curious Armor</p>
+            </div>
+            <div class="card-badges-right">
+              <button class="btn btn-sm btn-owned" data-own="CN-2">
+                已擁有
+              </button>
+              <button class="btn btn-sm " data-fav="CN-2">
+                收藏
+              </button>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span>系列：CN S5</span>
+            <span class="rating-label">五星 5/5</span>
+          </div>
+          
+            <div class="barcode-missing">
+              尚未填入背面 8 位元條碼<br>
+              <button class="btn btn-sm btn-primary" style="margin-top:6px;" data-edit="CN-2">填入背面條碼</button>
+            </div>
+          
+          <div class="card-actions">
+            <button class="btn btn-sm" data-upload="CN-2">上傳相片</button>
+            <a class="btn btn-sm" style="text-decoration:none;" href="https://www.google.com/search?tbm=isch&amp;q=Minecraft%20Dungeons%20Arcade%20Curious%20Armor%20card" target="_blank" rel="noopener noreferrer">搜尋網圖</a>
+            <button class="btn btn-sm " data-toggle-combo="CN-2">加入組合</button>
+            <button class="btn btn-sm" data-edit="CN-2">編輯</button>
+          </div>
+        </div>
+      </div><div class="card">
+        <div class="photo-wrap" data-upload="85">
+          <img src="https://minecraft.fandom.com/wiki/Special:FilePath/MCD_The_Archeologist.png" alt="考古學家" loading="lazy" referrerpolicy="no-referrer" style="display: none;">
+          <div class="photo-fallback" style="display: flex;">
+            <div class="fb-title">考古學家</div>
+            <div class="fb-sub">The Archeologist</div>
+            <div class="fb-hint">點擊上傳實物相片</div>
+          </div>
+          <span class="badge-id">#85</span>
+          
+          <span class="badge-cat cat-skin">外觀 Skin</span>
+        </div>
+        <div class="card-body">
+          <div class="name-row">
+            <div>
+              <h3 class="card-name">考古學家</h3>
+              <p class="card-en">The Archeologist</p>
+            </div>
+            <div class="card-badges-right">
+              <button class="btn btn-sm " data-own="85">
+                標記擁有
+              </button>
+              <button class="btn btn-sm " data-fav="85">
+                收藏
+              </button>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span>系列：S2</span>
+            <span class="rating-label">二星 2/5</span>
+          </div>
+          
+            <div class="barcode-box" data-scan="85" title="點擊開啟全白防反光掃描模式">
+              <svg id="bc-85" viewBox="0 0 143 42" preserveAspectRatio="none"><rect x="0" y="0" width="143" height="42" fill="#ffffff"></rect><rect x="10" y="0" width="2" height="42" fill="#000000"></rect><rect x="13" y="0" width="1" height="42" fill="#000000"></rect><rect x="16" y="0" width="1" height="42" fill="#000000"></rect><rect x="21" y="0" width="1" height="42" fill="#000000"></rect><rect x="24" y="0" width="1" height="42" fill="#000000"></rect><rect x="29" y="0" width="2" height="42" fill="#000000"></rect><rect x="32" y="0" width="2" height="42" fill="#000000"></rect><rect x="36" y="0" width="1" height="42" fill="#000000"></rect><rect x="38" y="0" width="3" height="42" fill="#000000"></rect><rect x="43" y="0" width="1" height="42" fill="#000000"></rect><rect x="46" y="0" width="3" height="42" fill="#000000"></rect><rect x="51" y="0" width="2" height="42" fill="#000000"></rect><rect x="54" y="0" width="4" height="42" fill="#000000"></rect><rect x="59" y="0" width="3" height="42" fill="#000000"></rect><rect x="63" y="0" width="1" height="42" fill="#000000"></rect><rect x="65" y="0" width="1" height="42" fill="#000000"></rect><rect x="68" y="0" width="3" height="42" fill="#000000"></rect><rect x="72" y="0" width="2" height="42" fill="#000000"></rect><rect x="76" y="0" width="1" height="42" fill="#000000"></rect><rect x="79" y="0" width="3" height="42" fill="#000000"></rect><rect x="83" y="0" width="2" height="42" fill="#000000"></rect><rect x="87" y="0" width="1" height="42" fill="#000000"></rect><rect x="90" y="0" width="3" height="42" fill="#000000"></rect><rect x="94" y="0" width="2" height="42" fill="#000000"></rect><rect x="98" y="0" width="1" height="42" fill="#000000"></rect><rect x="101" y="0" width="3" height="42" fill="#000000"></rect><rect x="105" y="0" width="2" height="42" fill="#000000"></rect><rect x="109" y="0" width="3" height="42" fill="#000000"></rect><rect x="115" y="0" width="1" height="42" fill="#000000"></rect><rect x="117" y="0" width="2" height="42" fill="#000000"></rect><rect x="120" y="0" width="2" height="42" fill="#000000"></rect><rect x="125" y="0" width="3" height="42" fill="#000000"></rect><rect x="129" y="0" width="1" height="42" fill="#000000"></rect><rect x="131" y="0" width="2" height="42" fill="#000000"></rect></svg>
+              <div class="barcode-text">b31m0000</div>
+            </div>
+          
+          <div class="card-actions">
+            <button class="btn btn-sm" data-upload="85">上傳相片</button>
+            <a class="btn btn-sm" style="text-decoration:none;" href="https://www.google.com/search?tbm=isch&amp;q=Minecraft%20Dungeons%20Arcade%20The%20Archeologist%20card" target="_blank" rel="noopener noreferrer">搜尋網圖</a>
+            <button class="btn btn-sm " data-toggle-combo="85">加入組合</button>
+            <button class="btn btn-sm" data-edit="85">編輯</button>
+          </div>
+        </div>
+      </div></div>
 </div>
 
 <!-- Hidden file input for photo upload -->
-<input type="file" id="photoFileInput" accept="image/*" style="display:none" />
+<input type="file" id="photoFileInput" accept="image/*" style="display:none">
 
 <!-- Scan Modal -->
 <div class="modal-backdrop" id="scanModalBackdrop">
@@ -756,7 +1071,7 @@
     </div>
     <div class="range-row">
       <span>條碼寬度</span>
-      <input type="range" id="scanWidthSlider" min="180" max="420" value="300" />
+      <input type="range" id="scanWidthSlider" min="180" max="420" value="300">
       <span id="scanWidthVal">300px</span>
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
@@ -778,11 +1093,11 @@
     </div>
     <div class="form-group">
       <label>Code 128B 條碼編碼（8 位元，印在實體卡背面）</label>
-      <input type="text" id="editCodeInput" placeholder="例如：e42j0000" />
+      <input type="text" id="editCodeInput" placeholder="例如：e42j0000">
     </div>
     <div class="form-group">
       <label>實物相片網址（可留空，或點擊下方直接從手機選相片）</label>
-      <input type="text" id="editPhotoUrlInput" placeholder="https://..." />
+      <input type="text" id="editPhotoUrlInput" placeholder="https://...">
     </div>
     <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
       <button class="btn btn-primary" style="flex:1" id="saveEditBtn">儲存變更</button>
@@ -801,15 +1116,15 @@
     </div>
     <div class="form-group">
       <label>編號</label>
-      <input type="text" id="addIdInput" placeholder="例如：CN-3" />
+      <input type="text" id="addIdInput" placeholder="例如：CN-3">
     </div>
     <div class="form-group">
       <label>中文名稱</label>
-      <input type="text" id="addNameZhInput" placeholder="例如：自訂武器卡" />
+      <input type="text" id="addNameZhInput" placeholder="例如：自訂武器卡">
     </div>
     <div class="form-group">
       <label>英文名稱（選填）</label>
-      <input type="text" id="addNameEnInput" placeholder="例如：Custom Weapon" />
+      <input type="text" id="addNameEnInput" placeholder="例如：Custom Weapon">
     </div>
     <div class="form-group">
       <label>類型</label>
@@ -824,11 +1139,11 @@
     </div>
     <div class="form-group">
       <label>條碼編碼（Code 128B，選填）</label>
-      <input type="text" id="addCodeInput" placeholder="例如：a0060000" />
+      <input type="text" id="addCodeInput" placeholder="例如：a0060000">
     </div>
     <div class="form-group">
       <label>實物相片網址（選填）</label>
-      <input type="text" id="addPhotoUrlInput" placeholder="https://..." />
+      <input type="text" id="addPhotoUrlInput" placeholder="https://...">
     </div>
     <button class="btn btn-primary" style="width:100%" id="saveAddBtn">加入圖鑑</button>
   </div>
@@ -839,33 +1154,31 @@
 <div class="modal-backdrop" id="comboModalBackdrop">
   <div class="modal">
     <div class="modal-header">
-      <h2 class="modal-title" id="comboModalTitle">建立卡片組合</h2>
+      <h2 class="modal-title" id="comboModalTitle">編輯卡片組合</h2>
       <button class="btn btn-sm" id="closeComboBtn">關閉</button>
     </div>
     <div class="form-group">
       <label>組合名稱</label>
-      <input type="text" id="comboNameInput" placeholder="例如：主力高攻套裝、鐵傀儡推圖隊" />
+      <input type="text" id="comboNameInput" placeholder="例如：主力高攻套裝、鐵傀儡推圖隊">
     </div>
     <div class="form-group">
-      <label>目前選取卡片（<span id="comboSelectedCount">0</span> 張，點擊標籤可移除）</label>
-      <div class="combo-cards-preview" id="comboSelectedPreview">
-        <span class="hint">可先在主畫面點卡片下方的「加入組合」，或直接點選下方卡片加入</span>
-      </div>
+      <label>目前選取卡片（<span id="comboSelectedCount">7</span> 張，點擊標籤可移除）</label>
+      <div class="combo-cards-preview" id="comboSelectedPreview"><button class="mini-tag" style="cursor:pointer;" data-rm-draft="76" title="點擊移除">#76 守衛者之眼 ×</button><button class="mini-tag" style="cursor:pointer;" data-rm-draft="CN-2" title="點擊移除">#CN-2 奇特盔甲 ×</button><button class="mini-tag" style="cursor:pointer;" data-rm-draft="85" title="點擊移除">#85 考古學家 ×</button><button class="mini-tag" style="cursor:pointer;" data-rm-draft="98" title="點擊移除">#98 鐵傀儡 ×</button><button class="mini-tag" style="cursor:pointer;" data-rm-draft="143" title="點擊移除">#143 富埃戈（英雄） ×</button><button class="mini-tag" style="cursor:pointer;" data-rm-draft="CN-1" title="點擊移除">#CN-1 戰士之縛 ×</button><button class="mini-tag" style="cursor:pointer;" data-rm-draft="144" title="點擊移除">#144 雞騎士（傳奇） ×</button></div>
     </div>
     <div class="form-group">
       <label>搜尋並加入 / 移除任何卡片（預設顯示收藏與已擁有）</label>
-      <input type="text" id="comboQuickSearch" placeholder="輸入編號、中文或英文搜尋全部 152 張..." style="margin-bottom:6px; padding:7px 10px; font-size:0.86rem;" />
-      <div id="comboQuickPick" style="display:flex; gap:6px; flex-wrap:wrap; max-height:180px; overflow-y:auto; padding:6px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px;"></div>
+      <input type="text" id="comboQuickSearch" placeholder="輸入編號、中文或英文搜尋全部 152 張..." style="margin-bottom:6px; padding:7px 10px; font-size:0.86rem;">
+      <div id="comboQuickPick" style="display:flex; gap:6px; flex-wrap:wrap; max-height:180px; overflow-y:auto; padding:6px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px;"><button class="btn btn-sm btn-combo" data-qp="144">#144 雞騎士（傳奇）</button></div>
     </div>
     <div style="display:flex; gap:8px; margin-top:12px;">
-      <button class="btn btn-primary" style="flex:1" id="saveComboBtn">儲存組合</button>
+      <button class="btn btn-primary" style="flex:1" id="saveComboBtn">儲存變更</button>
       <button class="btn" id="clearComboPickBtn">清空選取</button>
     </div>
   </div>
 </div>
 
 <!-- Export Standalone HTML Modal -->
-<div class="modal-backdrop" id="exportModalBackdrop">
+<div class="modal-backdrop open" id="exportModalBackdrop">
   <div class="modal">
     <div class="modal-header">
       <h2 class="modal-title">匯出獨立 HTML 檔案</h2>
@@ -876,21 +1189,21 @@
     </p>
     <div class="form-group">
       <label>匯出檔名</label>
-      <input type="text" id="exportFilenameInput" value="my-minecraft-dungeons-cards.html" />
+      <input type="text" id="exportFilenameInput" value="my-minecraft-dungeons-cards.html">
     </div>
     <label class="checkbox-row">
-      <input type="checkbox" id="exportEmbedPhotos" checked />
+      <input type="checkbox" id="exportEmbedPhotos" checked="">
       <span>內嵌已上傳的實物相片與圖片網址</span>
     </label>
     <label class="checkbox-row">
-      <input type="checkbox" id="exportIncludeFav" checked />
+      <input type="checkbox" id="exportIncludeFav" checked="">
       <span>包含收藏（Fav）與已擁有（Owned）狀態</span>
     </label>
     <label class="checkbox-row">
-      <input type="checkbox" id="exportIncludeCombos" checked />
+      <input type="checkbox" id="exportIncludeCombos" checked="">
       <span>包含已儲存的卡片組合（Combinations）</span>
     </label>
-    <div class="hint" id="exportSummary" style="margin:10px 0; padding:10px; background:var(--surface-2); border-radius:8px; border:1px solid var(--border);"></div>
+    <div class="hint" id="exportSummary" style="margin:10px 0; padding:10px; background:var(--surface-2); border-radius:8px; border:1px solid var(--border);">預計內嵌：自訂卡片 0 張・實物相片/網址 0 張・收藏 0 張 / 已擁有 0 張・組合 2 組</div>
     <div style="display:flex; gap:8px; flex-wrap:wrap;">
       <button class="btn btn-primary" style="flex:1" id="doExportBtn">匯出獨立 HTML</button>
       <button class="btn" id="doExportJsonBtn">僅匯出組合 JSON</button>
@@ -912,34 +1225,34 @@
     </p>
     <div class="form-group">
       <label>從檔案讀取（支援 .html / .json）</label>
-      <input type="file" id="importFileInput" accept=".html,.htm,.json,text/html,application/json" style="width:100%; background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:0.86rem;" />
+      <input type="file" id="importFileInput" accept=".html,.htm,.json,text/html,application/json" style="width:100%; background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:0.86rem;">
     </div>
     <div class="form-group">
       <label>或直接貼上 JSON 內容（選填）</label>
-      <textarea id="importJsonTextarea" rows="3" placeholder='例如：[{"name":"BestTeam","keys":["144","98"]}]' style="width:100%; background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:0.82rem; font-family:ui-monospace, monospace; resize:vertical;"></textarea>
+      <textarea id="importJsonTextarea" rows="3" placeholder="例如：[{&quot;name&quot;:&quot;BestTeam&quot;,&quot;keys&quot;:[&quot;144&quot;,&quot;98&quot;]}]" style="width:100%; background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:0.82rem; font-family:ui-monospace, monospace; resize:vertical;"></textarea>
     </div>
     <div id="importPreviewBox" class="hint" style="display:none; margin:8px 0; padding:10px; background:var(--surface-2); border-radius:8px; border:1px solid #38bdf8; color:#e0f2fe;"></div>
     <div class="form-group">
       <label>匯入模式</label>
       <select id="importModeSelect">
-        <option value="replace" selected>覆蓋（以匯入檔案取代所選項目）</option>
+        <option value="replace" selected="">覆蓋（以匯入檔案取代所選項目）</option>
         <option value="merge">合併（保留現有組合與資料，加入新項目）</option>
       </select>
     </div>
     <label class="checkbox-row">
-      <input type="checkbox" id="importCombosChk" checked />
+      <input type="checkbox" id="importCombosChk" checked="">
       <span>匯入卡片組合（Combinations）</span>
     </label>
     <label class="checkbox-row">
-      <input type="checkbox" id="importFavChk" checked />
+      <input type="checkbox" id="importFavChk" checked="">
       <span>同時匯入收藏（Fav）與已擁有（Owned）狀態</span>
     </label>
     <label class="checkbox-row">
-      <input type="checkbox" id="importCustomChk" checked />
+      <input type="checkbox" id="importCustomChk" checked="">
       <span>同時匯入自訂卡片與修改過的條碼</span>
     </label>
     <label class="checkbox-row">
-      <input type="checkbox" id="importPhotosChk" checked />
+      <input type="checkbox" id="importPhotosChk" checked="">
       <span>同時匯入內嵌相片與圖片網址</span>
     </label>
     <button class="btn btn-primary" style="width:100%; margin-top:10px;" id="doImportBtn">確認匯入</button>
@@ -964,35 +1277,139 @@
         <option value="owned">所有已擁有（Owned）卡片</option>
         <option value="fav">所有已收藏（Fav）卡片</option>
         <option value="all">全部卡片（152+ 張）</option>
-      </select>
+      <option value="combo:combo-1798434328451" data-combo-opt="1">組合：BestTeam（7 張）</option><option value="combo:combo-1798434384505" data-combo-opt="1">組合：BestTeam（2 張）</option></select>
     </div>
     <div class="form-group">
       <label>每列卡片數量</label>
       <select id="pdfColsSelect">
-        <option value="2" selected>每列 2 張（條碼較大，推薦機台掃描）</option>
+        <option value="2" selected="">每列 2 張（條碼較大，推薦機台掃描）</option>
         <option value="3">每列 3 張（精簡清單）</option>
         <option value="1">每列 1 張（超大條碼）</option>
       </select>
     </div>
     <div class="form-group">
       <label>PDF 標題</label>
-      <input type="text" id="pdfTitleInput" value="我的世界：地下城 Arcade 卡牌與條碼清單" />
+      <input type="text" id="pdfTitleInput" value="我的世界：地下城 Arcade 卡牌與條碼清單">
     </div>
     <label class="checkbox-row">
-      <input type="checkbox" id="pdfShowImgChk" checked />
+      <input type="checkbox" id="pdfShowImgChk" checked="">
       <span>顯示卡片圖片（已上傳相片 / 公開網圖）</span>
     </label>
     <label class="checkbox-row">
-      <input type="checkbox" id="pdfShowBarcodeChk" checked />
+      <input type="checkbox" id="pdfShowBarcodeChk" checked="">
       <span>顯示 Code 128B 條碼與編碼</span>
     </label>
-    <div class="hint" id="pdfSummary" style="margin:10px 0; padding:10px; background:var(--surface-2); border-radius:8px; border:1px solid var(--border);"></div>
+    <div class="hint" id="pdfSummary" style="margin:10px 0; padding:10px; background:var(--surface-2); border-radius:8px; border:1px solid var(--border);">預計匯出：共 7 張卡片（其中 5 張含 Code 128B 條碼）</div>
     <button class="btn btn-primary" style="width:100%" id="doExportPdfBtn">產生並匯出 PDF</button>
   </div>
 </div>
 
 <!-- Hidden Print Container -->
-<div id="printArea"></div>
+<div id="printArea">
+      <div class="print-header">
+        <h2>我的世界：地下城 Arcade 卡牌與條碼清單</h2>
+        <span>共 7 張 · 30/12/2026</span>
+      </div>
+      <div class="print-grid" style="--print-cols:2;"><div class="print-card">
+        <div class="print-card-top">
+          <span>#76 · S2</span>
+          <span class="print-cat">遠程 Range</span>
+        </div>
+        <div class="print-card-body">
+          <img class="print-img" src="https://minecraft.wiki/images/MCD_Eye_of_the_Guardian.png" alt="守衛者之眼" referrerpolicy="no-referrer">
+          <div class="print-info">
+            <div class="print-name-zh">守衛者之眼</div>
+            <div class="print-name-en">Eye of the Guardian</div>
+            <div class="print-meta">五星 5/5 · 已擁有</div>
+          </div>
+        </div>
+        <div class="print-bc-wrap"><svg class="print-bc-svg" viewBox="0 0 143 42" preserveAspectRatio="none"><rect x="0" y="0" width="143" height="42" fill="#ffffff"></rect><rect x="10" y="0" width="2" height="42" fill="#000000"></rect><rect x="13" y="0" width="1" height="42" fill="#000000"></rect><rect x="16" y="0" width="1" height="42" fill="#000000"></rect><rect x="21" y="0" width="1" height="42" fill="#000000"></rect><rect x="24" y="0" width="1" height="42" fill="#000000"></rect><rect x="29" y="0" width="2" height="42" fill="#000000"></rect><rect x="32" y="0" width="1" height="42" fill="#000000"></rect><rect x="35" y="0" width="3" height="42" fill="#000000"></rect><rect x="40" y="0" width="2" height="42" fill="#000000"></rect><rect x="43" y="0" width="1" height="42" fill="#000000"></rect><rect x="46" y="0" width="3" height="42" fill="#000000"></rect><rect x="51" y="0" width="2" height="42" fill="#000000"></rect><rect x="54" y="0" width="1" height="42" fill="#000000"></rect><rect x="59" y="0" width="1" height="42" fill="#000000"></rect><rect x="62" y="0" width="2" height="42" fill="#000000"></rect><rect x="65" y="0" width="1" height="42" fill="#000000"></rect><rect x="68" y="0" width="3" height="42" fill="#000000"></rect><rect x="72" y="0" width="2" height="42" fill="#000000"></rect><rect x="76" y="0" width="1" height="42" fill="#000000"></rect><rect x="79" y="0" width="3" height="42" fill="#000000"></rect><rect x="83" y="0" width="2" height="42" fill="#000000"></rect><rect x="87" y="0" width="1" height="42" fill="#000000"></rect><rect x="90" y="0" width="3" height="42" fill="#000000"></rect><rect x="94" y="0" width="2" height="42" fill="#000000"></rect><rect x="98" y="0" width="1" height="42" fill="#000000"></rect><rect x="101" y="0" width="3" height="42" fill="#000000"></rect><rect x="105" y="0" width="2" height="42" fill="#000000"></rect><rect x="109" y="0" width="1" height="42" fill="#000000"></rect><rect x="112" y="0" width="3" height="42" fill="#000000"></rect><rect x="116" y="0" width="2" height="42" fill="#000000"></rect><rect x="120" y="0" width="2" height="42" fill="#000000"></rect><rect x="125" y="0" width="3" height="42" fill="#000000"></rect><rect x="129" y="0" width="1" height="42" fill="#000000"></rect><rect x="131" y="0" width="2" height="42" fill="#000000"></rect></svg><div class="print-bc-text">b11d0000</div></div>
+      </div><div class="print-card">
+        <div class="print-card-top">
+          <span>#85 · S2</span>
+          <span class="print-cat">外觀 Skin</span>
+        </div>
+        <div class="print-card-body">
+          <img class="print-img" src="https://minecraft.fandom.com/wiki/Special:FilePath/MCD_The_Archeologist.png" alt="考古學家" referrerpolicy="no-referrer" style="display: none;">
+          <div class="print-info">
+            <div class="print-name-zh">考古學家</div>
+            <div class="print-name-en">The Archeologist</div>
+            <div class="print-meta">二星 2/5</div>
+          </div>
+        </div>
+        <div class="print-bc-wrap"><svg class="print-bc-svg" viewBox="0 0 143 42" preserveAspectRatio="none"><rect x="0" y="0" width="143" height="42" fill="#ffffff"></rect><rect x="10" y="0" width="2" height="42" fill="#000000"></rect><rect x="13" y="0" width="1" height="42" fill="#000000"></rect><rect x="16" y="0" width="1" height="42" fill="#000000"></rect><rect x="21" y="0" width="1" height="42" fill="#000000"></rect><rect x="24" y="0" width="1" height="42" fill="#000000"></rect><rect x="29" y="0" width="2" height="42" fill="#000000"></rect><rect x="32" y="0" width="2" height="42" fill="#000000"></rect><rect x="36" y="0" width="1" height="42" fill="#000000"></rect><rect x="38" y="0" width="3" height="42" fill="#000000"></rect><rect x="43" y="0" width="1" height="42" fill="#000000"></rect><rect x="46" y="0" width="3" height="42" fill="#000000"></rect><rect x="51" y="0" width="2" height="42" fill="#000000"></rect><rect x="54" y="0" width="4" height="42" fill="#000000"></rect><rect x="59" y="0" width="3" height="42" fill="#000000"></rect><rect x="63" y="0" width="1" height="42" fill="#000000"></rect><rect x="65" y="0" width="1" height="42" fill="#000000"></rect><rect x="68" y="0" width="3" height="42" fill="#000000"></rect><rect x="72" y="0" width="2" height="42" fill="#000000"></rect><rect x="76" y="0" width="1" height="42" fill="#000000"></rect><rect x="79" y="0" width="3" height="42" fill="#000000"></rect><rect x="83" y="0" width="2" height="42" fill="#000000"></rect><rect x="87" y="0" width="1" height="42" fill="#000000"></rect><rect x="90" y="0" width="3" height="42" fill="#000000"></rect><rect x="94" y="0" width="2" height="42" fill="#000000"></rect><rect x="98" y="0" width="1" height="42" fill="#000000"></rect><rect x="101" y="0" width="3" height="42" fill="#000000"></rect><rect x="105" y="0" width="2" height="42" fill="#000000"></rect><rect x="109" y="0" width="3" height="42" fill="#000000"></rect><rect x="115" y="0" width="1" height="42" fill="#000000"></rect><rect x="117" y="0" width="2" height="42" fill="#000000"></rect><rect x="120" y="0" width="2" height="42" fill="#000000"></rect><rect x="125" y="0" width="3" height="42" fill="#000000"></rect><rect x="129" y="0" width="1" height="42" fill="#000000"></rect><rect x="131" y="0" width="2" height="42" fill="#000000"></rect></svg><div class="print-bc-text">b31m0000</div></div>
+      </div><div class="print-card">
+        <div class="print-card-top">
+          <span>#98 · S2</span>
+          <span class="print-cat">寵物 Pet</span>
+        </div>
+        <div class="print-card-body">
+          <img class="print-img" src="https://minecraft.wiki/images/MCD_Iron_Golem.png" alt="鐵傀儡" referrerpolicy="no-referrer">
+          <div class="print-info">
+            <div class="print-name-zh">鐵傀儡</div>
+            <div class="print-name-en">Iron Golem</div>
+            <div class="print-meta">TOP 5 稀有 · 已擁有</div>
+          </div>
+        </div>
+        <div class="print-bc-wrap"><svg class="print-bc-svg" viewBox="0 0 143 42" preserveAspectRatio="none"><rect x="0" y="0" width="143" height="42" fill="#ffffff"></rect><rect x="10" y="0" width="2" height="42" fill="#000000"></rect><rect x="13" y="0" width="1" height="42" fill="#000000"></rect><rect x="16" y="0" width="1" height="42" fill="#000000"></rect><rect x="21" y="0" width="1" height="42" fill="#000000"></rect><rect x="24" y="0" width="1" height="42" fill="#000000"></rect><rect x="29" y="0" width="2" height="42" fill="#000000"></rect><rect x="32" y="0" width="2" height="42" fill="#000000"></rect><rect x="36" y="0" width="1" height="42" fill="#000000"></rect><rect x="39" y="0" width="3" height="42" fill="#000000"></rect><rect x="43" y="0" width="1" height="42" fill="#000000"></rect><rect x="46" y="0" width="3" height="42" fill="#000000"></rect><rect x="51" y="0" width="2" height="42" fill="#000000"></rect><rect x="54" y="0" width="2" height="42" fill="#000000"></rect><rect x="57" y="0" width="4" height="42" fill="#000000"></rect><rect x="62" y="0" width="2" height="42" fill="#000000"></rect><rect x="65" y="0" width="1" height="42" fill="#000000"></rect><rect x="68" y="0" width="3" height="42" fill="#000000"></rect><rect x="72" y="0" width="2" height="42" fill="#000000"></rect><rect x="76" y="0" width="1" height="42" fill="#000000"></rect><rect x="79" y="0" width="3" height="42" fill="#000000"></rect><rect x="83" y="0" width="2" height="42" fill="#000000"></rect><rect x="87" y="0" width="1" height="42" fill="#000000"></rect><rect x="90" y="0" width="3" height="42" fill="#000000"></rect><rect x="94" y="0" width="2" height="42" fill="#000000"></rect><rect x="98" y="0" width="1" height="42" fill="#000000"></rect><rect x="101" y="0" width="3" height="42" fill="#000000"></rect><rect x="105" y="0" width="2" height="42" fill="#000000"></rect><rect x="109" y="0" width="1" height="42" fill="#000000"></rect><rect x="112" y="0" width="2" height="42" fill="#000000"></rect><rect x="117" y="0" width="1" height="42" fill="#000000"></rect><rect x="120" y="0" width="2" height="42" fill="#000000"></rect><rect x="125" y="0" width="3" height="42" fill="#000000"></rect><rect x="129" y="0" width="1" height="42" fill="#000000"></rect><rect x="131" y="0" width="2" height="42" fill="#000000"></rect></svg><div class="print-bc-text">b41z0000</div></div>
+      </div><div class="print-card">
+        <div class="print-card-top">
+          <span>#143 · S4/S5</span>
+          <span class="print-cat">英雄 Hero</span>
+        </div>
+        <div class="print-card-body">
+          <img class="print-img" src="https://minecraft.wiki/images/MCD_Fuego.png" alt="富埃戈（英雄）" referrerpolicy="no-referrer">
+          <div class="print-info">
+            <div class="print-name-zh">富埃戈（英雄）</div>
+            <div class="print-name-en">Fuego (Hero)</div>
+            <div class="print-meta">TOP 2 稀有</div>
+          </div>
+        </div>
+        <div class="print-bc-wrap"><svg class="print-bc-svg" viewBox="0 0 143 42" preserveAspectRatio="none"><rect x="0" y="0" width="143" height="42" fill="#ffffff"></rect><rect x="10" y="0" width="2" height="42" fill="#000000"></rect><rect x="13" y="0" width="1" height="42" fill="#000000"></rect><rect x="16" y="0" width="1" height="42" fill="#000000"></rect><rect x="21" y="0" width="1" height="42" fill="#000000"></rect><rect x="26" y="0" width="1" height="42" fill="#000000"></rect><rect x="29" y="0" width="2" height="42" fill="#000000"></rect><rect x="32" y="0" width="1" height="42" fill="#000000"></rect><rect x="35" y="0" width="3" height="42" fill="#000000"></rect><rect x="39" y="0" width="2" height="42" fill="#000000"></rect><rect x="43" y="0" width="2" height="42" fill="#000000"></rect><rect x="47" y="0" width="3" height="42" fill="#000000"></rect><rect x="52" y="0" width="1" height="42" fill="#000000"></rect><rect x="54" y="0" width="1" height="42" fill="#000000"></rect><rect x="59" y="0" width="2" height="42" fill="#000000"></rect><rect x="62" y="0" width="1" height="42" fill="#000000"></rect><rect x="65" y="0" width="1" height="42" fill="#000000"></rect><rect x="68" y="0" width="3" height="42" fill="#000000"></rect><rect x="73" y="0" width="2" height="42" fill="#000000"></rect><rect x="76" y="0" width="1" height="42" fill="#000000"></rect><rect x="79" y="0" width="3" height="42" fill="#000000"></rect><rect x="83" y="0" width="2" height="42" fill="#000000"></rect><rect x="87" y="0" width="1" height="42" fill="#000000"></rect><rect x="90" y="0" width="3" height="42" fill="#000000"></rect><rect x="94" y="0" width="2" height="42" fill="#000000"></rect><rect x="98" y="0" width="1" height="42" fill="#000000"></rect><rect x="101" y="0" width="3" height="42" fill="#000000"></rect><rect x="105" y="0" width="2" height="42" fill="#000000"></rect><rect x="109" y="0" width="1" height="42" fill="#000000"></rect><rect x="113" y="0" width="2" height="42" fill="#000000"></rect><rect x="116" y="0" width="3" height="42" fill="#000000"></rect><rect x="120" y="0" width="2" height="42" fill="#000000"></rect><rect x="125" y="0" width="3" height="42" fill="#000000"></rect><rect x="129" y="0" width="1" height="42" fill="#000000"></rect><rect x="131" y="0" width="2" height="42" fill="#000000"></rect></svg><div class="print-bc-text">d02i1000</div></div>
+      </div><div class="print-card">
+        <div class="print-card-top">
+          <span>#144 · S5</span>
+          <span class="print-cat">寵物 Pet</span>
+        </div>
+        <div class="print-card-body">
+          <img class="print-img" src="https://minecraft.wiki/images/MCD_Chicken_Jockey.png" alt="雞騎士（傳奇）" referrerpolicy="no-referrer">
+          <div class="print-info">
+            <div class="print-name-zh">雞騎士（傳奇）</div>
+            <div class="print-name-en">Chicken Jockey (Legendary)</div>
+            <div class="print-meta">傳奇 Legendary · 已擁有</div>
+          </div>
+        </div>
+        <div class="print-bc-wrap"><svg class="print-bc-svg" viewBox="0 0 143 42" preserveAspectRatio="none"><rect x="0" y="0" width="143" height="42" fill="#ffffff"></rect><rect x="10" y="0" width="2" height="42" fill="#000000"></rect><rect x="13" y="0" width="1" height="42" fill="#000000"></rect><rect x="16" y="0" width="1" height="42" fill="#000000"></rect><rect x="21" y="0" width="1" height="42" fill="#000000"></rect><rect x="23" y="0" width="2" height="42" fill="#000000"></rect><rect x="27" y="0" width="1" height="42" fill="#000000"></rect><rect x="32" y="0" width="2" height="42" fill="#000000"></rect><rect x="36" y="0" width="1" height="42" fill="#000000"></rect><rect x="39" y="0" width="3" height="42" fill="#000000"></rect><rect x="43" y="0" width="2" height="42" fill="#000000"></rect><rect x="47" y="0" width="3" height="42" fill="#000000"></rect><rect x="52" y="0" width="1" height="42" fill="#000000"></rect><rect x="54" y="0" width="1" height="42" fill="#000000"></rect><rect x="59" y="0" width="2" height="42" fill="#000000"></rect><rect x="63" y="0" width="1" height="42" fill="#000000"></rect><rect x="65" y="0" width="1" height="42" fill="#000000"></rect><rect x="68" y="0" width="3" height="42" fill="#000000"></rect><rect x="72" y="0" width="2" height="42" fill="#000000"></rect><rect x="76" y="0" width="1" height="42" fill="#000000"></rect><rect x="79" y="0" width="3" height="42" fill="#000000"></rect><rect x="83" y="0" width="2" height="42" fill="#000000"></rect><rect x="87" y="0" width="1" height="42" fill="#000000"></rect><rect x="90" y="0" width="3" height="42" fill="#000000"></rect><rect x="94" y="0" width="2" height="42" fill="#000000"></rect><rect x="98" y="0" width="1" height="42" fill="#000000"></rect><rect x="101" y="0" width="3" height="42" fill="#000000"></rect><rect x="105" y="0" width="2" height="42" fill="#000000"></rect><rect x="109" y="0" width="2" height="42" fill="#000000"></rect><rect x="112" y="0" width="3" height="42" fill="#000000"></rect><rect x="118" y="0" width="1" height="42" fill="#000000"></rect><rect x="120" y="0" width="2" height="42" fill="#000000"></rect><rect x="125" y="0" width="3" height="42" fill="#000000"></rect><rect x="129" y="0" width="1" height="42" fill="#000000"></rect><rect x="131" y="0" width="2" height="42" fill="#000000"></rect></svg><div class="print-bc-text">e42j0000</div></div>
+      </div><div class="print-card">
+        <div class="print-card-top">
+          <span>#CN-1 · CN S5</span>
+          <span class="print-cat">近戰 Melee</span>
+        </div>
+        <div class="print-card-body">
+          <img class="print-img" src="https://minecraft.wiki/images/MCD_Fighter's_Bindings.png" alt="戰士之縛" referrerpolicy="no-referrer">
+          <div class="print-info">
+            <div class="print-name-zh">戰士之縛</div>
+            <div class="print-name-en">Fighter's Bindings</div>
+            <div class="print-meta">五星 5/5 · 已擁有</div>
+          </div>
+        </div>
+        <div class="print-bc-empty">尚未填入背面 8 位元條碼</div>
+      </div><div class="print-card">
+        <div class="print-card-top">
+          <span>#CN-2 · CN S5</span>
+          <span class="print-cat">盔甲 Armor</span>
+        </div>
+        <div class="print-card-body">
+          <img class="print-img" src="https://minecraft.wiki/images/MCD_Curious_Armor.png" alt="奇特盔甲" referrerpolicy="no-referrer">
+          <div class="print-info">
+            <div class="print-name-zh">奇特盔甲</div>
+            <div class="print-name-en">Curious Armor</div>
+            <div class="print-meta">五星 5/5 · 已擁有</div>
+          </div>
+        </div>
+        <div class="print-bc-empty">尚未填入背面 8 位元條碼</div>
+      </div></div>
+    </div>
 
 <script>
 (function() {
@@ -1276,7 +1693,7 @@
   ];
 
   // Embedded snapshot injected automatically on Export HTML
-  const EMBEDDED_SNAPSHOT = /*__EMBEDDED_SNAPSHOT_START__*/null/*__EMBEDDED_SNAPSHOT_END__*/;
+  const EMBEDDED_SNAPSHOT = /*__EMBEDDED_SNAPSHOT_START__*/{"customCards":[],"codeMap":{},"photoMap":{},"ownedMap":{},"favMap":{},"combos":[{"id":"combo-1798434328451","name":"BestTeam","keys":["76","CN-2","85","98","143","CN-1","144"]},{"id":"combo-1798434384505","name":"BestTeam","keys":["98","144"]}]}/*__EMBEDDED_SNAPSHOT_END__*/;
 
   let ownedMap = store.get("mda_owned_v3", (EMBEDDED_SNAPSHOT && EMBEDDED_SNAPSHOT.ownedMap) || {});
   let favMap = store.get("mda_fav_v3", (EMBEDDED_SNAPSHOT && EMBEDDED_SNAPSHOT.favMap) || {});
@@ -2283,5 +2700,6 @@
   render();
 })();
 </script>
-</body>
-</html>
+
+
+</body></html>
