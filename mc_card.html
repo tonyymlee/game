@@ -657,6 +657,10 @@
       margin: 0 auto;
       display: block;
     }
+    .print-grid.print-cols-3 .print-bc-wrap svg {
+      width: 5cm;
+      max-width: 100%;
+    }
     .print-bc-text {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 8pt;
@@ -971,8 +975,8 @@
     <div class="form-group">
       <label>每列卡片數量</label>
       <select id="pdfColsSelect">
-        <option value="2" selected>每列 2 張（條碼較大，推薦機台掃描）</option>
-        <option value="3">每列 3 張（精簡清單）</option>
+        <option value="3" selected>每列 3 張（精簡清單）</option>
+        <option value="2">每列 2 張（條碼較大，推薦機台掃描）</option>
         <option value="1">每列 1 張（超大條碼）</option>
       </select>
     </div>
@@ -2221,7 +2225,7 @@
         <h2>${title}</h2>
         <span>共 ${cards.length} 張 · ${todayStr}</span>
       </div>
-      <div class="print-grid" style="--print-cols:${cols};"></div>
+      <div class="print-grid print-cols-${cols}" style="--print-cols:${cols};"></div>
     `;
 
     const gridEl = printArea.querySelector(".print-grid");
@@ -2242,6 +2246,7 @@
         : "";
 
       item.innerHTML = `
+        ${bcHtml}
         <div class="print-card-top">
           <span>#${c.id} · ${c.series || "自訂"}</span>
           <span class="print-cat">${CAT_LABELS[c.cat] || c.cat}</span>
@@ -2254,7 +2259,6 @@
             <div class="print-meta">${ratingText(c)}${c.owned ? " · 已擁有" : ""}${c.fav ? " · 收藏" : ""}</div>
           </div>
         </div>
-        ${bcHtml}
       `;
 
       if (showImg && firstImg) {
