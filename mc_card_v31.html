@@ -1,0 +1,2471 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>我的世界：地下城 Arcade — 全 152 張中文圖鑑與條碼掃描器</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --surface-2: #0b1220;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #f59e0b;
+    --accent-hover: #d97706;
+    --owned: #10b981;
+    --melee: #ef4444;
+    --range: #06b6d4;
+    --armor: #3b82f6;
+    --skin: #a855f7;
+    --pet: #f97316;
+    --hero: #eab308;
+    --legendary: #facc15;
+  }
+
+  :root[data-theme="light"] {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #e2e8f0;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+  :root[data-theme="light"] header {
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+  }
+  :root[data-theme="light"] .btn:hover { background: #e2e8f0; border-color: #94a3b8; }
+  :root[data-theme="light"] .btn-owned {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: #059669;
+    color: #047857;
+  }
+  :root[data-theme="light"] .btn-fav {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: #d97706;
+    color: #b45309;
+  }
+  :root[data-theme="light"] .btn-combo {
+    background: rgba(2, 132, 199, 0.12);
+    border-color: #0284c7;
+    color: #0369a1;
+  }
+  :root[data-theme="light"] .meta-line { color: #334155; }
+  :root[data-theme="light"] .rating-label { color: #b45309; }
+  :root[data-theme="light"] .photo-wrap,
+  :root[data-theme="light"] .photo-wrap img { background: #e2e8f0; }
+  :root[data-theme="light"] .photo-fallback {
+    background: linear-gradient(145deg, #e2e8f0 0%, #cbd5e1 100%);
+  }
+  :root[data-theme="light"] .photo-fallback .fb-hint {
+    color: #334155;
+    border-color: #64748b;
+  }
+  :root[data-theme="light"] .barcode-missing {
+    background: #f8fafc;
+    color: #475569;
+  }
+  :root[data-theme="light"] .mini-tag {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+  :root[data-theme="light"] .combo-chip.active {
+    background: rgba(2, 132, 199, 0.14);
+    border-color: #0284c7;
+  }
+  :root[data-theme="light"] .pill:hover { color: #0f172a; border-color: #94a3b8; }
+  :root[data-theme="light"] .pill.active-gold {
+    background: #ca8a04;
+    border-color: #a16207;
+    color: #ffffff;
+  }
+  :root[data-theme="light"] #importPreviewBox {
+    color: #0369a1 !important;
+    background: #e0f2fe !important;
+  }
+  :root[data-theme="light"] #embedWebStatus {
+    color: #0369a1 !important;
+    background: #e0f2fe !important;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .app {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  header {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 1.35rem;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  .subtitle {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 10px;
+    padding: 9px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, transform 0.05s;
+  }
+  .btn:hover { background: #273549; border-color: #475569; }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--accent);
+    color: #0f172a;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+  .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; }
+  .btn-owned {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: var(--owned);
+    color: #6ee7b7;
+  }
+
+  .controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  @media (max-width: 640px) {
+    .controls { grid-template-columns: 1fr; }
+    .barcode-box svg {
+      width: 5cm;
+      max-width: 100%;
+    }
+  }
+
+  input[type="text"], select {
+    width: 100%;
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    outline: none;
+  }
+  input[type="text"]:focus, select:focus {
+    border-color: var(--accent);
+  }
+
+  .filters {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 0 4px;
+    scrollbar-width: thin;
+  }
+
+  .pill {
+    white-space: nowrap;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .pill:hover { color: var(--text); border-color: #64748b; }
+  .pill.active {
+    background: #0284c7;
+    border-color: #38bdf8;
+    color: #ffffff;
+  }
+  .pill.active-gold {
+    background: #a16207;
+    border-color: #facc15;
+    color: #fef08a;
+  }
+
+  .stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 8px 2px 12px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .card:hover { border-color: #64748b; }
+  .card.top1 { border-color: #facc15; box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.35); }
+  .card.top-rare { border-color: #f59e0b; }
+
+  .photo-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: #0b1220;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .photo-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    background: #0b1220;
+  }
+
+  .photo-fallback {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    text-align: center;
+    background: linear-gradient(145deg, #1e293b 0%, #0b1220 100%);
+    color: var(--muted);
+  }
+  .photo-fallback .fb-title {
+    color: var(--text);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+  .photo-fallback .fb-sub {
+    font-size: 0.78rem;
+    margin-bottom: 10px;
+  }
+  .photo-fallback .fb-hint {
+    font-size: 0.72rem;
+    border: 1px dashed #475569;
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: #cbd5e1;
+  }
+
+  .badge-id {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    background: rgba(15, 23, 42, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    color: #f8fafc;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .badge-top {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #facc15;
+    color: #0f172a;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  .badge-cat {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
+    color: #ffffff;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+  }
+  .cat-melee { background: var(--melee); }
+  .cat-range { background: #0891b2; }
+  .cat-armor { background: #2563eb; }
+  .cat-skin { background: #9333ea; }
+  .cat-pet { background: #ea580c; }
+  .cat-hero { background: #ca8a04; color: #0f172a; }
+
+  .card-body {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .name-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .card-name {
+    font-size: 1.02rem;
+    font-weight: 700;
+    margin: 0;
+    line-height: 1.25;
+  }
+  .card-en {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin: 2px 0 0;
+  }
+  .meta-line {
+    font-size: 0.74rem;
+    color: #cbd5e1;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .rating-label {
+    color: #fde047;
+    font-weight: 600;
+  }
+
+  .barcode-box {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 8px 4px 6px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #cbd5e1;
+  }
+  .barcode-box svg {
+    width: 99.7%;
+    height: 44px;
+    margin: 0 auto;
+    display: block;
+  }
+  .barcode-text {
+    color: #0f172a;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-top: 2px;
+  }
+
+  .barcode-missing {
+    background: #0b1220;
+    border: 1px dashed #64748b;
+    border-radius: 8px;
+    padding: 10px;
+    text-align: center;
+    color: #cbd5e1;
+    font-size: 0.78rem;
+  }
+
+  .card-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: auto;
+    flex-wrap: wrap;
+  }
+  .card-actions .btn { flex: 1; text-align: center; min-width: 68px; }
+
+  .empty {
+    grid-column: 1 / -1;
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 14px;
+    padding: 36px 20px;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.88);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 1000;
+  }
+  .modal-backdrop.open { display: flex; }
+
+  .modal {
+    width: 100%;
+    max-width: 480px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .modal.scan-white {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #e2e8f0;
+  }
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .modal-title {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  .scan-area {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 20px 14px 12px;
+    text-align: center;
+    margin: 12px 0;
+    border: 1px solid #cbd5e1;
+  }
+  .scan-area svg {
+    display: block;
+    margin: 0 auto;
+    height: 110px;
+    max-width: 100%;
+  }
+  .scan-code {
+    color: #0f172a;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    margin-top: 8px;
+  }
+  .form-group { margin-bottom: 12px; }
+  .form-group label {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  .range-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.82rem;
+    margin: 10px 0;
+  }
+  .range-row input[type="range"] { flex: 1; }
+  .hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+  .modal.scan-white .hint { color: #475569; }
+
+  .btn-fav {
+    background: rgba(245, 158, 11, 0.16);
+    border-color: #f59e0b;
+    color: #fcd34d;
+  }
+  .btn-combo {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: #38bdf8;
+    color: #7dd3fc;
+  }
+  .combo-bar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+  .combo-bar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .combo-list {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .combo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 10px;
+    font-size: 0.82rem;
+    color: var(--text);
+  }
+  .combo-chip.active {
+    border-color: #38bdf8;
+    background: rgba(56, 189, 248, 0.14);
+  }
+  .combo-chip button {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    padding: 0 3px;
+    font-size: 0.82rem;
+  }
+  .combo-chip button:hover { color: #f87171; }
+  .combo-cards-preview {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .mini-tag {
+    font-size: 0.72rem;
+    background: #0f172a;
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 7px;
+  }
+  .header-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .card-badges-right {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-end;
+  }
+  .checkbox-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.88rem;
+    margin: 8px 0;
+    cursor: pointer;
+  }
+  .checkbox-row input { width: 16px; height: 16px; }
+
+  /* Print / Export to PDF styles */
+  #printArea { display: none; }
+
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+    html, body {
+      background: #ffffff !important;
+      color: #000000 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    .app, .modal-backdrop, #photoFileInput {
+      display: none !important;
+    }
+    #printArea {
+      display: block !important;
+      width: 100% !important;
+    }
+    .print-header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .print-header h2 {
+      margin: 0;
+      font-size: 16pt;
+      color: #0f172a;
+    }
+    .print-header span {
+      font-size: 9pt;
+      color: #475569;
+    }
+    .print-grid {
+      display: grid;
+      grid-template-columns: repeat(var(--print-cols, 2), 1fr);
+      gap: 8mm;
+    }
+    .print-card {
+      border: 1.2px solid #94a3b8;
+      border-radius: 6px;
+      padding: 8px;
+      background: #ffffff;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .print-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 3px;
+    }
+    .print-cat {
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 7.5pt;
+    }
+    .print-card-body {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .print-img {
+      width: 58px;
+      height: 58px;
+      object-fit: contain;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      background: #f8fafc;
+      flex-shrink: 0;
+    }
+    .print-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .print-name-zh {
+      font-size: 10.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+    .print-name-en {
+      font-size: 8pt;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .print-meta {
+      font-size: 7.5pt;
+      color: #334155;
+      margin-top: 2px;
+    }
+    .print-bc-wrap {
+      background: #ffffff;
+      border: none;
+      border-radius: 4px;
+      padding: 4px 2px 2px;
+      text-align: center;
+      margin-top: 2px;
+    }
+    .print-bc-wrap svg {
+      width: 99.7%;
+      height: 38px;
+      margin: 0 auto;
+      display: block;
+    }
+    .print-grid.print-cols-3 .print-bc-wrap svg {
+      width: 5cm;
+      max-width: 100%;
+    }
+    .print-bc-text {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #000000;
+      margin-top: 1px;
+    }
+    .print-bc-empty {
+      font-size: 7.5pt;
+      color: #64748b;
+      text-align: center;
+      border: 1px dashed #94a3b8;
+      border-radius: 4px;
+      padding: 8px 4px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="title-row">
+      <div>
+        <h1>我的世界：地下城 Arcade</h1>
+        <p class="subtitle">全 152 張中文圖鑑（完整收錄第 1–5 彈 S1–S5 及中文版新增卡）・純文字標籤無 Emoji・離線 Code 128B 條碼掃描器</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-combo" id="openComboBtn">建立組合</button>
+        <button class="btn" id="openImportBtn">匯入組合 / 資料</button>
+        <button class="btn btn-primary" id="openExportBtn">匯出 HTML</button>
+        <button class="btn" id="openPdfBtn">匯出 PDF</button>
+        <button class="btn" id="openAddBtn">+ 新增自訂卡片</button>
+        <button class="btn" id="themeToggleBtn">淺色模式</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="搜尋編號（支援多張如 1,2,3 或 1-5）、中文名、英文名或條碼" />
+      <select id="sortSelect">
+        <option value="rating-desc" selected>排序：稀有度 / TOP 排行</option>
+        <option value="id-asc">排序：編號升序 (1→144)</option>
+        <option value="id-desc">排序：編號降序 (144→1)</option>
+        <option value="name-asc">排序：名稱 (A→Z)</option>
+      </select>
+    </div>
+
+    <div class="filters" id="filterBar">
+      <button class="pill active" data-filter="all">全部 (152)</button>
+      <button class="pill" data-filter="owned">已擁有</button>
+      <button class="pill" data-filter="fav">收藏</button>
+      <button class="pill" data-filter="top5">TOP 5 最珍貴</button>
+      <button class="pill" data-filter="star5">五星 5/5</button>
+      <button class="pill" data-filter="melee">近戰 Melee</button>
+      <button class="pill" data-filter="range">遠程 Range</button>
+      <button class="pill" data-filter="armor">盔甲 Armor</button>
+      <button class="pill" data-filter="skin">外觀 Skin</button>
+      <button class="pill" data-filter="pet">寵物 Pet</button>
+      <button class="pill" data-filter="hero">英雄 Hero</button>
+    </div>
+    <div class="filters" id="seriesBar" style="padding-top:6px;">
+      <button class="pill active" data-series="all">全部彈數 (S1–S5)</button>
+      <button class="pill" data-series="S1">第 1 彈 S1 (#1–60)</button>
+      <button class="pill" data-series="S2">第 2 彈 S2 (#61–98)</button>
+      <button class="pill" data-series="S3">第 3 彈 S3 (#99–118)</button>
+      <button class="pill" data-series="S4/S5">第 4/5 彈 S4/S5 (#119–144)</button>
+      <button class="pill" data-series="CN S5">中文第 5 彈追加 (CN-1–8)</button>
+    </div>
+  </header>
+
+  <div class="stats">
+    <span id="countInfo">顯示 152 / 152 張</span>
+    <span>提示：點擊卡片圖片可上傳實體相片（自動保存在此裝置）；點擊條碼可開啟全白防反光掃描模式。</span>
+  </div>
+
+  <div class="combo-bar" id="comboBar" style="display:none;">
+    <div class="combo-bar-header">
+      <strong style="font-size:0.9rem;">已儲存組合（點擊組合快速篩選）</strong>
+      <button class="btn btn-sm" id="clearComboFilterBtn" style="display:none;">取消組合篩選</button>
+    </div>
+    <div class="combo-list" id="comboList"></div>
+  </div>
+
+  <div class="grid" id="cardGrid"></div>
+</div>
+
+<!-- Hidden file input for photo upload -->
+<input type="file" id="photoFileInput" accept="image/*" style="display:none" />
+
+<!-- Scan Modal -->
+<div class="modal-backdrop" id="scanModalBackdrop">
+  <div class="modal" id="scanModal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="scanTitle">機台掃描模式</h2>
+      <button class="btn btn-sm" id="closeScanBtn">關閉</button>
+    </div>
+    <div id="scanMeta" class="hint" style="margin-bottom:8px;"></div>
+    <div class="scan-area">
+      <svg id="scanSvg"></svg>
+      <div class="scan-code" id="scanCodeText"></div>
+    </div>
+    <div class="range-row">
+      <span>條碼寬度</span>
+      <input type="range" id="scanWidthSlider" min="180" max="460" value="347" />
+      <span id="scanWidthVal">347px</span>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+      <button class="btn btn-primary" style="flex:1" id="toggleWhiteBtn">純白防反光背景：開</button>
+      <button class="btn" id="scanUploadBtn">更換實物相片</button>
+    </div>
+    <p class="hint" style="margin-top:10px;">
+      掃描建議：將手機螢幕亮度調至 100%，稍微傾斜避開機台頂部燈光反光，並將條碼對準讀卡機視窗約 3–5 公分。
+    </p>
+  </div>
+</div>
+
+<!-- Edit Photo / Code Modal -->
+<div class="modal-backdrop" id="editModalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="editTitle">編輯卡片資料</h2>
+      <button class="btn btn-sm" id="closeEditBtn">關閉</button>
+    </div>
+    <div class="form-group">
+      <label>Code 128B 條碼編碼（8 位元，印在實體卡背面）</label>
+      <input type="text" id="editCodeInput" placeholder="例如：e42j0000" />
+    </div>
+    <div class="form-group">
+      <label>實物相片網址（可留空，或點擊下方直接從手機選相片）</label>
+      <input type="text" id="editPhotoUrlInput" placeholder="https://..." />
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:14px;">
+      <button class="btn btn-primary" style="flex:1" id="saveEditBtn">儲存變更</button>
+      <button class="btn" id="editUploadLocalBtn">從手機上傳相片</button>
+      <button class="btn" id="clearPhotoBtn">重設圖片</button>
+    </div>
+  </div>
+</div>
+
+<!-- Add Custom Card Modal -->
+<div class="modal-backdrop" id="addModalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">新增自訂卡片</h2>
+      <button class="btn btn-sm" id="closeAddBtn">關閉</button>
+    </div>
+    <div class="form-group">
+      <label>編號</label>
+      <input type="text" id="addIdInput" placeholder="例如：CN-3" />
+    </div>
+    <div class="form-group">
+      <label>中文名稱</label>
+      <input type="text" id="addNameZhInput" placeholder="例如：自訂武器卡" />
+    </div>
+    <div class="form-group">
+      <label>英文名稱（選填）</label>
+      <input type="text" id="addNameEnInput" placeholder="例如：Custom Weapon" />
+    </div>
+    <div class="form-group">
+      <label>類型</label>
+      <select id="addCatInput">
+        <option value="melee">近戰 Melee</option>
+        <option value="range">遠程 Range</option>
+        <option value="armor">盔甲 Armor</option>
+        <option value="skin">外觀 Skin</option>
+        <option value="pet">寵物 Pet</option>
+        <option value="hero">英雄 Hero</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>條碼編碼（Code 128B，選填）</label>
+      <input type="text" id="addCodeInput" placeholder="例如：a0060000" />
+    </div>
+    <div class="form-group">
+      <label>實物相片網址（選填）</label>
+      <input type="text" id="addPhotoUrlInput" placeholder="https://..." />
+    </div>
+    <button class="btn btn-primary" style="width:100%" id="saveAddBtn">加入圖鑑</button>
+  </div>
+</div>
+
+
+<!-- Create / Edit Combo Modal -->
+<div class="modal-backdrop" id="comboModalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title" id="comboModalTitle">建立卡片組合</h2>
+      <button class="btn btn-sm" id="closeComboBtn">關閉</button>
+    </div>
+    <div class="form-group">
+      <label>組合名稱</label>
+      <input type="text" id="comboNameInput" placeholder="例如：主力高攻套裝、鐵傀儡推圖隊" />
+    </div>
+    <div class="form-group">
+      <label>目前選取卡片（<span id="comboSelectedCount">0</span> 張，點擊標籤可移除）</label>
+      <div class="combo-cards-preview" id="comboSelectedPreview">
+        <span class="hint">可先在主畫面點卡片下方的「加入組合」，或直接點選下方卡片加入</span>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>搜尋並加入 / 移除任何卡片（預設顯示收藏與已擁有）</label>
+      <input type="text" id="comboQuickSearch" placeholder="輸入編號、中文或英文搜尋全部 152 張..." style="margin-bottom:6px; padding:7px 10px; font-size:0.86rem;" />
+      <div id="comboQuickPick" style="display:flex; gap:6px; flex-wrap:wrap; max-height:180px; overflow-y:auto; padding:6px; background:var(--surface-2); border:1px solid var(--border); border-radius:8px;"></div>
+    </div>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <button class="btn btn-primary" style="flex:1" id="saveComboBtn">儲存組合</button>
+      <button class="btn" id="clearComboPickBtn">清空選取</button>
+    </div>
+  </div>
+</div>
+
+<!-- Export Standalone HTML Modal -->
+<div class="modal-backdrop" id="exportModalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">匯出獨立 HTML 檔案</h2>
+      <button class="btn btn-sm" id="closeExportBtn">關閉</button>
+    </div>
+    <p class="hint" style="margin-top:0;">
+      將你目前的上傳相片（Embedded Base64）、收藏（Fav）、擁有狀態、自訂條碼與已儲存組合，全部直接寫入單一 HTML 檔案內。下載後傳到手機或其他裝置即可直接離線開啟使用。
+    </p>
+    <div class="form-group">
+      <label>匯出檔名</label>
+      <input type="text" id="exportFilenameInput" value="my-minecraft-dungeons-cards.html" />
+    </div>
+    <label class="checkbox-row">
+      <input type="checkbox" id="exportEmbedPhotos" checked />
+      <span>內嵌已上傳的實物相片與圖片網址</span>
+    </label>
+    <label class="checkbox-row">
+      <input type="checkbox" id="exportIncludeFav" checked />
+      <span>包含收藏（Fav）與已擁有（Owned）狀態</span>
+    </label>
+    <label class="checkbox-row">
+      <input type="checkbox" id="exportIncludeCombos" checked />
+      <span>包含已儲存的卡片組合（Combinations）</span>
+    </label>
+    <div class="hint" id="exportSummary" style="margin:10px 0; padding:10px; background:var(--surface-2); border-radius:8px; border:1px solid var(--border);"></div>
+    <div id="embedWebStatus" class="hint" style="display:none; margin:8px 0; padding:8px 10px; background:var(--surface-2); border-radius:8px; border:1px solid #38bdf8; color:#bae6fd;"></div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+      <button class="btn btn-combo" style="flex:1" id="embedWebImgsBtn">一鍵內嵌所有網圖（轉 Base64 離線保存）</button>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button class="btn btn-primary" style="flex:1" id="doExportBtn">匯出獨立 HTML</button>
+      <button class="btn" id="doExportJsonBtn">僅匯出組合 JSON</button>
+      <button class="btn" id="shortcutPdfBtn">匯出 PDF</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Import Combos / Snapshot Modal -->
+<div class="modal-backdrop" id="importModalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">匯入組合 / 資料</h2>
+      <button class="btn btn-sm" id="closeImportBtn">關閉</button>
+    </div>
+    <p class="hint" style="margin-top:0;">
+      可選擇先前匯出的獨立 <strong>.html</strong> 檔案、<strong>.json</strong> 備份檔，或直接貼上 JSON 內容來匯入組合（Combos）與其他資料。
+    </p>
+    <div class="form-group">
+      <label>從檔案讀取（支援 .html / .json）</label>
+      <input type="file" id="importFileInput" accept=".html,.htm,.json,text/html,application/json" style="width:100%; background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:0.86rem;" />
+    </div>
+    <div class="form-group">
+      <label>或直接貼上 JSON 內容（選填）</label>
+      <textarea id="importJsonTextarea" rows="3" placeholder='例如：[{"name":"BestTeam","keys":["144","98"]}]' style="width:100%; background:var(--surface-2); color:var(--text); border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:0.82rem; font-family:ui-monospace, monospace; resize:vertical;"></textarea>
+    </div>
+    <div id="importPreviewBox" class="hint" style="display:none; margin:8px 0; padding:10px; background:var(--surface-2); border-radius:8px; border:1px solid #38bdf8; color:#e0f2fe;"></div>
+    <div class="form-group">
+      <label>匯入模式</label>
+      <select id="importModeSelect">
+        <option value="replace" selected>覆蓋（以匯入檔案取代所選項目）</option>
+        <option value="merge">合併（保留現有組合與資料，加入新項目）</option>
+      </select>
+    </div>
+    <label class="checkbox-row">
+      <input type="checkbox" id="importCombosChk" checked />
+      <span>匯入卡片組合（Combinations）</span>
+    </label>
+    <label class="checkbox-row">
+      <input type="checkbox" id="importFavChk" checked />
+      <span>同時匯入收藏（Fav）與已擁有（Owned）狀態</span>
+    </label>
+    <label class="checkbox-row">
+      <input type="checkbox" id="importCustomChk" checked />
+      <span>同時匯入自訂卡片與修改過的條碼</span>
+    </label>
+    <label class="checkbox-row">
+      <input type="checkbox" id="importPhotosChk" checked />
+      <span>同時匯入內嵌相片與圖片網址</span>
+    </label>
+    <button class="btn btn-primary" style="width:100%; margin-top:10px;" id="doImportBtn">確認匯入</button>
+  </div>
+</div>
+
+
+<!-- Export PDF Modal -->
+<div class="modal-backdrop" id="pdfModalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">匯出 PDF（列印 / 另存 PDF）</h2>
+      <button class="btn btn-sm" id="closePdfBtn">關閉</button>
+    </div>
+    <p class="hint" style="margin-top:0;">
+      使用瀏覽器原生高畫質向量列印（完全離線、零外部套件），條碼維持銳利向量格式可直接掃描。在列印視窗將「目的地」選為 <strong>另存為 PDF</strong> 即可下載。
+    </p>
+    <div class="form-group">
+      <label>匯出範圍</label>
+      <select id="pdfScopeSelect">
+        <option value="current">目前畫面顯示的卡片（套用目前搜尋與篩選）</option>
+        <option value="owned">所有已擁有（Owned）卡片</option>
+        <option value="fav">所有已收藏（Fav）卡片</option>
+        <option value="all">全部卡片（152+ 張）</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>每列卡片數量</label>
+      <select id="pdfColsSelect">
+        <option value="3" selected>每列 3 張（精簡清單）</option>
+        <option value="2">每列 2 張（條碼較大，推薦機台掃描）</option>
+        <option value="1">每列 1 張（超大條碼）</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>PDF 標題</label>
+      <input type="text" id="pdfTitleInput" value="我的世界：地下城 Arcade 卡牌與條碼清單" />
+    </div>
+    <label class="checkbox-row">
+      <input type="checkbox" id="pdfShowImgChk" checked />
+      <span>顯示卡片圖片（已上傳相片 / 公開網圖）</span>
+    </label>
+    <label class="checkbox-row">
+      <input type="checkbox" id="pdfShowBarcodeChk" checked />
+      <span>顯示 Code 128B 條碼與編碼</span>
+    </label>
+    <div class="hint" id="pdfSummary" style="margin:10px 0; padding:10px; background:var(--surface-2); border-radius:8px; border:1px solid var(--border);"></div>
+    <button class="btn btn-primary" style="width:100%" id="doExportPdfBtn">產生並匯出 PDF</button>
+  </div>
+</div>
+
+<!-- Hidden Print Container -->
+<div id="printArea"></div>
+
+<script>
+(function() {
+  "use strict";
+
+  // Safe localStorage wrapper
+  const store = {
+    get(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    },
+    set(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+  };
+
+  // Pure JS ISO/IEC 15417 Code 128B Encoder -> inline SVG
+  const CODE128_PATTERNS = [
+    "212222","222122","222221","121223","121322","131222","122213","122312","132212","221213",
+    "221312","231212","112232","122132","122231","113222","123122","123221","223211","221132",
+    "221231","213212","223112","312131","311222","321122","321221","312212","322112","322211",
+    "212123","212321","232121","111323","131123","131321","112313","132113","132311","211313",
+    "231113","231311","112133","112331","132131","113123","113321","133121","313121","211331",
+    "231131","213113","213311","213131","311123","311321","331121","312113","312311","332111",
+    "314111","221411","431111","111224","111422","121124","121421","141122","141221","112214",
+    "112412","122114","122411","142112","142211","241211","221114","413111","241112","134111",
+    "111242","121142","121241","114212","124112","124211","411212","421112","421211","212141",
+    "214121","412121","111143","111341","131141","114113","114311","411113","411311","113141",
+    "114131","311141","411131","211412","211214","211232","2331112"
+  ];
+
+  function encodeCode128B(text) {
+    const startCode = 104;
+    const stopCode = 106;
+    const values = [startCode];
+    let checksum = startCode;
+    for (let i = 0; i < text.length; i++) {
+      const code = text.charCodeAt(i);
+      if (code < 32 || code > 127) return null;
+      const val = code - 32;
+      values.push(val);
+      checksum += val * (i + 1);
+    }
+    values.push(checksum % 103);
+    values.push(stopCode);
+    return values.map(v => CODE128_PATTERNS[v]).join("");
+  }
+
+  function renderBarcodeSvg(svgEl, text, barHeight) {
+    const pattern = encodeCode128B(text);
+    if (!pattern) return false;
+    const quiet = 1;
+    let totalWidth = quiet * 2;
+    for (let i = 0; i < pattern.length; i++) totalWidth += parseInt(pattern[i], 10);
+    svgEl.setAttribute("viewBox", `0 0 ${totalWidth} ${barHeight}`);
+    svgEl.setAttribute("preserveAspectRatio", "none");
+    let x = quiet;
+    let rects = `<rect x="0" y="0" width="${totalWidth}" height="${barHeight}" fill="#ffffff"/>`;
+    for (let i = 0; i < pattern.length; i++) {
+      const w = parseInt(pattern[i], 10);
+      if (i % 2 === 0) {
+        rects += `<rect x="${x}" y="0" width="${w}" height="${barHeight}" fill="#000000"/>`;
+      }
+      x += w;
+    }
+    svgEl.innerHTML = rects;
+    return true;
+  }
+
+  const CAT_LABELS = {
+    melee: "近戰 Melee",
+    range: "遠程 Range",
+    armor: "盔甲 Armor",
+    skin: "外觀 Skin",
+    pet: "寵物 Pet",
+    hero: "英雄 Hero"
+  };
+
+  // Multi-source public web photo candidates (auto-fallback on error)
+  function getWebImgCandidates(c) {
+    const base = c.nameEn
+      .replace(/\s*\(Hero\)\s*/i, "")
+      .replace(/\s*\(Legendary\)\s*/i, "")
+      .trim();
+    const under = base.replace(/\s+/g, "_");
+    const underNoApos = base.replace(/'/g, "").replace(/\s+/g, "_");
+    const slug = base.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const pad3 = (typeof c.id === "number") ? String(c.id).padStart(3, "0") : "";
+    const urls = [];
+    if (c.photo) urls.push(c.photo);
+    // 1. Minecraft Wiki (minecraft.wiki) standard item/card renders
+    urls.push(`https://minecraft.wiki/images/MCD_${under}.png`);
+    urls.push(`https://minecraft.wiki/images/${under}_(MCD).png`);
+    // 2. Questwalker & CB9001 GitHub card image repositories
+    if (pad3) {
+      urls.push(`https://raw.githubusercontent.com/questwalker/minecraft-dungeons-arcade-cards/main/images/${pad3}.png`);
+      urls.push(`https://raw.githubusercontent.com/questwalker/minecraft-dungeons-arcade-cards/main/images/${pad3}.jpg`);
+      urls.push(`https://raw.githubusercontent.com/CB9001/minecraft-dungeons-arcade-cards/main/card_images/${pad3}.png`);
+      urls.push(`https://raw.githubusercontent.com/CB9001/minecraft-dungeons-arcade-cards/main/card_images/${c.id}.png`);
+    }
+    urls.push(`https://raw.githubusercontent.com/CB9001/minecraft-dungeons-arcade-cards/main/card_images/${under}.png`);
+    urls.push(`https://raw.githubusercontent.com/CB9001/minecraft-dungeons-arcade-cards/main/card_images/${underNoApos}.png`);
+    urls.push(`https://raw.githubusercontent.com/CB9001/minecraft-dungeons-arcade-cards/main/card_images/${slug}.png`);
+    // 3. Fandom static wiki image fallback (card front naming)
+    urls.push(`https://minecraft.fandom.com/wiki/Special:FilePath/${under}_Arcade_Card_Front.png`);
+    urls.push(`https://minecraft.fandom.com/wiki/Special:FilePath/${under}_(Dungeons).png`);
+    urls.push(`https://minecraft.fandom.com/wiki/Special:FilePath/MCD_${under}.png`);
+    return urls;
+  }
+
+  function googleImgSearchUrl(c) {
+    const q = encodeURIComponent(`Minecraft Dungeons Arcade ${c.nameEn} card`);
+    return `https://www.google.com/search?tbm=isch&q=${q}`;
+  }
+
+  // Base 146 cards (144 standard + CN-1 Fighter's Bindings + CN-2 Curious Armor)
+  const BASE_CARDS = [
+    // Series 1 (#1 - #60)
+    { id: 1, nameZh: "太陽之恩", nameEn: "Sun's Grace", alt: "太阳之恩 太阳恩典", cat: "melee", series: "S1", code: "a0000000", rating: 3, owned: false },
+    { id: 2, nameZh: "墓穴剋星", nameEn: "Grave Bane", alt: "墓穴克星 坟墓克星", cat: "melee", series: "S1", code: "a0010000", rating: 3, owned: false },
+    { id: 3, nameZh: "風暴降臨", nameEn: "Stormlander", alt: "风暴降临 风暴锤", cat: "melee", series: "S1", code: "a0020000", rating: 3, owned: false },
+    { id: 4, nameZh: "竊心者", nameEn: "Heartstealer", alt: "窃心者 夺心者", cat: "melee", series: "S1", code: "a0030000", rating: 3, owned: false },
+    { id: 5, nameZh: "無名之刃", nameEn: "Nameless Blade", alt: "无名之刃", cat: "melee", series: "S1", code: "a0040000", rating: 3, owned: false },
+    { id: 6, nameZh: "火焰烙印", nameEn: "Firebrand", alt: "火焰烙印", cat: "melee", series: "S1", code: "a0050000", rating: 3, owned: false },
+    { id: 7, nameZh: "靈魂之拳", nameEn: "Soul Fists", alt: "灵魂之拳", cat: "melee", series: "S1", code: "a0060000", rating: 4, owned: false },
+    { id: 8, nameZh: "寒霜之鐮", nameEn: "Frost Scythe", alt: "寒霜之镰 冰霜镰刀", cat: "melee", series: "S1", code: "a0070000", rating: 3, owned: false },
+    { id: 9, nameZh: "大師的武士刀", nameEn: "Master's Katana", alt: "大师武士刀 大师的武士dao 大师的武士刀 大師武士刀", cat: "melee", series: "S1", code: "a0080000", rating: 4, owned: false },
+    { id: 10, nameZh: "詛咒之斧", nameEn: "Cursed Axe", alt: "诅咒之斧", cat: "melee", series: "S1", code: "a0090000", rating: 4, owned: false },
+    { id: 11, nameZh: "連枷", nameEn: "Flail", alt: "连枷", cat: "melee", series: "S1", code: "a00a0000", rating: 3, owned: false },
+    { id: 12, nameZh: "闊劍", nameEn: "Broadsword", alt: "阔剑", cat: "melee", series: "S1", code: "a00b0000", rating: 3, owned: false },
+    { id: 13, nameZh: "噩夢之噬", nameEn: "Nightmare's Bite", alt: "噩梦之噬", cat: "melee", series: "S1", code: "a00c0000", rating: 3, owned: false },
+    { id: 14, nameZh: "月之匕首", nameEn: "Moon Daggers", alt: "月之匕首", cat: "melee", series: "S1", code: "a00d0000", rating: 3, owned: false },
+    { id: 15, nameZh: "幸運之矛", nameEn: "Fortune Spear", alt: "幸运之矛", cat: "melee", series: "S1", code: "a00e0000", rating: 3, owned: false },
+    { id: 16, nameZh: "雙生弓", nameEn: "Twin Bow", alt: "双生弓", cat: "range", series: "S1", code: "a10f0000", rating: 3, owned: false },
+    { id: 17, nameZh: "赤蛇", nameEn: "Red Snake", alt: "赤蛇 红蛇", cat: "range", series: "S1", code: "a10g0000", rating: 3, owned: false },
+    { id: 18, nameZh: "劍翼弓", nameEn: "Sabrewing", alt: "剑翼弓 军刀翼弓", cat: "range", series: "S1", code: "a10h0000", rating: 3, owned: false },
+    { id: 19, nameZh: "粉紅惡棍", nameEn: "The Pink Scoundrel", alt: "粉红恶棍", cat: "range", series: "S1", code: "a10i0000", rating: 3, owned: false },
+    { id: 20, nameZh: "腐化信標", nameEn: "Corrupted Beacon", alt: "腐化信标", cat: "range", series: "S1", code: "a10j0000", rating: 4, owned: false },
+    { id: 21, nameZh: "自動弩", nameEn: "Auto Crossbow", alt: "连发弩 自动弩", cat: "range", series: "S1", code: "a10k0000", rating: 3, owned: false },
+    { id: 22, nameZh: "火焰箭矢投擲器", nameEn: "Firebolt Thrower", alt: "火焰箭矢投掷器 火箭投掷器", cat: "range", series: "S1", code: "a10l0000", rating: 3, owned: true, cnId: "CN #22/137" },
+    { id: 23, nameZh: "守護者之弓", nameEn: "Guardian Bow", alt: "守护者之弓", cat: "range", series: "S1", code: "a10m0000", rating: 3, owned: false },
+    { id: 24, nameZh: "閃電豎琴弩", nameEn: "Lightning Harp Crossbow", alt: "闪电竖琴弩", cat: "range", series: "S1", code: "a10n0000", rating: 4, owned: false },
+    { id: 25, nameZh: "綠色威脅", nameEn: "The Green Menace", alt: "绿色威胁", cat: "range", series: "S1", code: "a10o0000", rating: 3, owned: false },
+    { id: 26, nameZh: "聚爆弩", nameEn: "Imploding Crossbow", alt: "内爆弩 聚爆弩", cat: "range", series: "S1", code: "a10p0000", rating: 4, owned: false },
+    { id: 27, nameZh: "豎琴弩", nameEn: "Harp Crossbow", alt: "竖琴弩", cat: "range", series: "S1", code: "a10q0000", rating: 4, owned: false },
+    { id: 28, nameZh: "魂舞者長袍", nameEn: "Souldancer Robe", alt: "魂舞者长袍 灵魂舞者长袍", cat: "armor", series: "S1", code: "a20r0000", rating: 3, owned: false },
+    { id: 29, nameZh: "戰鬥長袍", nameEn: "Battle Robe", alt: "战斗长袍", cat: "armor", series: "S1", code: "a20s0000", rating: 3, owned: false },
+    { id: 30, nameZh: "狼之裝甲", nameEn: "Wolf Armor", alt: "狼之装甲 狼甲", cat: "armor", series: "S1", code: "a20t0000", rating: 3, owned: false },
+    { id: 31, nameZh: "冷酷裝甲", nameEn: "Grim Armor", alt: "冷酷装甲", cat: "armor", series: "S1", code: "a20u0000", rating: 3, owned: false },
+    { id: 32, nameZh: "高地裝甲", nameEn: "Highland Armor", alt: "高地装甲", cat: "armor", series: "S1", code: "a20v0000", rating: 3, owned: true, cnId: "CN #32/137" },
+    { id: 33, nameZh: "叛徒裝甲", nameEn: "Renegade Armor", alt: "叛徒装甲", cat: "armor", series: "S1", code: "a20w0000", rating: 4, owned: false },
+    { id: 34, nameZh: "蜘蛛裝甲", nameEn: "Spider Armor", alt: "蜘蛛装甲", cat: "armor", series: "S1", code: "a20x0000", rating: 3, owned: false },
+    { id: 35, nameZh: "全金屬裝甲", nameEn: "Full Metal Armor", alt: "全金属装甲", cat: "armor", series: "S1", code: "a20y0000", rating: 4, owned: false },
+    { id: 36, nameZh: "餘燼長袍", nameEn: "Ember Robe", alt: "余烬长袍", cat: "armor", series: "S1", code: "a20z0000", rating: 3, owned: false },
+    { id: 37, nameZh: "終界裝甲", nameEn: "Ender Armor", alt: "终界装甲 末影装甲", cat: "armor", series: "S1", code: "a20A0000", rating: 3, owned: false },
+    { id: 38, nameZh: "泰坦鋼盔", nameEn: "Titan's Shroud", alt: "泰坦裹尸布 泰坦钢盔", cat: "armor", series: "S1", code: "a20B0000", rating: 4, owned: false },
+    { id: 39, nameZh: "冰霜之吻", nameEn: "Frost Bite", alt: "霜咬装甲 寒霜之噬 冰霜之吻 霜咬裝甲", cat: "armor", series: "S1", code: "a20C0000", rating: 3, owned: false },
+    { id: 40, nameZh: "英雄之甲", nameEn: "Hero's Armor", alt: "英雄装甲 英雄之甲", cat: "armor", series: "S1", code: "a20D0000", rating: 4, owned: false },
+    { id: 41, nameZh: "莫里斯", nameEn: "Morris", alt: "莫里斯", cat: "skin", series: "S1", code: "a30E0000", rating: 2, owned: false },
+    { id: 42, nameZh: "伊萊恩", nameEn: "Elaine", alt: "伊莱恩", cat: "skin", series: "S1", code: "a30F0000", rating: 2, owned: false },
+    { id: 43, nameZh: "瓦洛莉", nameEn: "Valorie", alt: "瓦洛莉", cat: "skin", series: "S1", code: "a30G0000", rating: 2, owned: false },
+    { id: 44, nameZh: "維奧萊特", nameEn: "Violet", alt: "维奥莱特", cat: "skin", series: "S1", code: "a30H0000", rating: 2, owned: false },
+    { id: 45, nameZh: "艾薇", nameEn: "Ivy", alt: "艾薇", cat: "skin", series: "S1", code: "a30I0000", rating: 2, owned: false },
+    { id: 46, nameZh: "梅朵", nameEn: "Meadow", alt: "梅朵", cat: "skin", series: "S1", code: "a30J0000", rating: 2, owned: false },
+    { id: 47, nameZh: "斯文", nameEn: "Sven", alt: "斯文", cat: "skin", series: "S1", code: "a30K0000", rating: 2, owned: false },
+    { id: 48, nameZh: "山姆", nameEn: "Sam", alt: "山姆", cat: "skin", series: "S1", code: "a30L0000", rating: 2, owned: false },
+    { id: 49, nameZh: "伊蘭", nameEn: "Elan", alt: "伊兰", cat: "skin", series: "S1", code: "a30M0000", rating: 2, owned: false },
+    { id: 50, nameZh: "伊博", nameEn: "Ebo", alt: "伊博", cat: "skin", series: "S1", code: "a30N0000", rating: 2, owned: false },
+    { id: 51, nameZh: "弗里斯克", nameEn: "Frisk", alt: "弗里斯克", cat: "skin", series: "S1", code: "a30O0000", rating: 2, owned: false },
+    { id: 52, nameZh: "阿德里安", nameEn: "Adriene", alt: "阿德里安", cat: "skin", series: "S1", code: "a30P0000", rating: 2, owned: false },
+    { id: 53, nameZh: "狼", nameEn: "Wolf", alt: "狼", cat: "pet", series: "S1", code: "a40Q0000", rating: 3, owned: false },
+    { id: 54, nameZh: "北極熊", nameEn: "Polar Bear", alt: "北极熊", cat: "pet", series: "S1", code: "a40R0000", rating: 3, owned: false },
+    { id: 55, nameZh: "豬", nameEn: "Pig", alt: "猪", cat: "pet", series: "S1", code: "a40S0000", rating: 2, owned: false },
+    { id: 56, nameZh: "羊駝", nameEn: "Llama", alt: "羊驼", cat: "pet", series: "S1", code: "a40T0000", rating: 3, owned: false },
+    { id: 57, nameZh: "狐狸", nameEn: "Fox", alt: "狐狸", cat: "pet", series: "S1", code: "a40U0000", rating: 3, owned: false },
+    { id: 58, nameZh: "熊貓", nameEn: "Panda", alt: "熊猫 熊猫(活动卡)", cat: "pet", series: "S1", code: "a40V0000", rating: 3, owned: false },
+    { id: 59, nameZh: "山貓", nameEn: "Ocelot", alt: "山猫 豹猫", cat: "pet", series: "S1", code: "a40W0000", rating: 3, owned: false },
+    { id: 60, nameZh: "雞", nameEn: "Chicken", alt: "鸡", cat: "pet", series: "S1", code: "a40X0000", rating: 2, owned: false },
+
+    // Series 2 Hidden Depths (#61 - #98)
+    { id: 61, nameZh: "覆藤船錨", nameEn: "Encrusted Anchor", alt: "锈蚀之锚 覆藤船锚", cat: "melee", series: "S2", code: "b00Y0000", rating: 4, owned: false },
+    { id: 62, nameZh: "恐怖之杖", nameEn: "Battlestaff of Terror", alt: "恐怖之杖 恐惧战杖", cat: "melee", series: "S2", code: "b00Z0000", rating: 3, owned: false },
+    { id: 63, nameZh: "鷹印劍", nameEn: "Hawkbrand", alt: "鹰印剑 鹰之烙印", cat: "melee", series: "S2", code: "b0100000", rating: 3, owned: false },
+    { id: 64, nameZh: "海綿擊打者", nameEn: "Sponge Striker", alt: "海绵击打者", cat: "melee", series: "S2", code: "b0110000", rating: 3, owned: false },
+    { id: 65, nameZh: "最後的笑聲", nameEn: "The Last Laugh", alt: "最后的笑声", cat: "melee", series: "S2", code: "b0120000", rating: 3, owned: false },
+    { id: 66, nameZh: "藤蔓鞭", nameEn: "Vine Whip", alt: "藤蔓鞭", cat: "melee", series: "S2", code: "b0130000", rating: 3, owned: false },
+    { id: 67, nameZh: "旋風斧", nameEn: "Whirlwind", alt: "旋风斧 旋风", cat: "melee", series: "S2", code: "b0140000", rating: 4, owned: false },
+    { id: 68, nameZh: "低語之矛", nameEn: "Whispering Spear", alt: "低语之矛", cat: "melee", series: "S2", code: "b0150000", rating: 3, owned: false },
+    { id: 69, nameZh: "氣泡爆裂弓", nameEn: "Bubble Burster", alt: "泡泡爆破者 气泡爆裂弓", cat: "range", series: "S2", code: "b1160000", rating: 4, owned: false },
+    { id: 70, nameZh: "航海弩", nameEn: "Nautical Crossbow", alt: "航海弩", cat: "range", series: "S2", code: "b1170000", rating: 3, owned: false },
+    { id: 71, nameZh: "蛛網弓", nameEn: "Web Bow", alt: "蛛网弓", cat: "range", series: "S2", code: "b1180000", rating: 3, owned: false },
+    { id: 72, nameZh: "骨弓", nameEn: "Bonebow", alt: "骨弓", cat: "range", series: "S2", code: "b1190000", rating: 3, owned: false },
+    { id: 73, nameZh: "紫色風暴", nameEn: "Purple Storm", alt: "紫色风暴", cat: "range", series: "S2", code: "b11a0000", rating: 3, owned: false },
+    { id: 74, nameZh: "靈魂獵手弩", nameEn: "Soul Hunter Crossbow", alt: "灵魂猎手弩", cat: "range", series: "S2", code: "b11b0000", rating: 4, owned: false },
+    { id: 75, nameZh: "魔咒連弩", nameEn: "Spellbound Crossbows", alt: "魔咒连弩", cat: "range", series: "S2", code: "b11c0000", rating: 3, owned: false },
+    { id: 76, nameZh: "守衛者之眼", nameEn: "Eye of the Guardian", alt: "守卫者之眼", cat: "range", series: "S2", code: "b11d0000", rating: 5, owned: true },
+    { id: 77, nameZh: "魷魚裝甲", nameEn: "Squid Armor", alt: "鱿鱼装甲", cat: "armor", series: "S2", code: "b21e0000", rating: 3, owned: false },
+    { id: 78, nameZh: "發光魷魚甲", nameEn: "Glow Squid Armor", alt: "发光鱿鱼装甲 发光鱿鱼甲", cat: "armor", series: "S2", code: "b21f0000", rating: 4, owned: false },
+    { id: 79, nameZh: "靈敏海龜裝甲", nameEn: "Nimble Turtle Armor", alt: "灵敏海龟装甲", cat: "armor", series: "S2", code: "b21g0000", rating: 3, owned: false },
+    { id: 80, nameZh: "弓箭手裝甲", nameEn: "Archer's Armor", alt: "弓箭手装甲", cat: "armor", series: "S2", code: "b21h0000", rating: 3, owned: false },
+    { id: 81, nameZh: "幽靈親和者", nameEn: "Ghost Kingler", alt: "幽灵燃烧者 幽灵引燃者 幽灵亲和者", cat: "armor", series: "S2", code: "b21i0000", rating: 3, owned: false },
+    { id: 82, nameZh: "幻影裝甲", nameEn: "Phantom Armor", alt: "幻影装甲", cat: "armor", series: "S2", code: "b21j0000", rating: 3, owned: false },
+    { id: 83, nameZh: "堅韌裝甲", nameEn: "Stalwart Armor", alt: "坚韧装甲", cat: "armor", series: "S2", code: "b21k0000", rating: 4, owned: false },
+    { id: 84, nameZh: "狐狸裝甲", nameEn: "Fox Armor", alt: "狐狸装甲", cat: "armor", series: "S2", code: "b21l0000", rating: 3, owned: false },
+    { id: 85, nameZh: "考古學家", nameEn: "The Archeologist", alt: "考古学家", cat: "skin", series: "S2", code: "b31m0000", rating: 2, owned: false },
+    { id: 86, nameZh: "巴科", nameEn: "Baako", alt: "巴科", cat: "skin", series: "S2", code: "b31n0000", rating: 2, owned: false },
+    { id: 87, nameZh: "丹尼", nameEn: "Dani", alt: "丹尼", cat: "skin", series: "S2", code: "b31o0000", rating: 2, owned: false },
+    { id: 88, nameZh: "達里安", nameEn: "Darian", alt: "达里安", cat: "skin", series: "S2", code: "b31p0000", rating: 2, owned: false },
+    { id: 89, nameZh: "富埃戈", nameEn: "Fuego", alt: "富埃戈", cat: "skin", series: "S2", code: "b31q0000", rating: 2, owned: false },
+    { id: 90, nameZh: "海帶偷竊狂", nameEn: "The Kelptomaniac", alt: "海带狂人 海带偷窃狂", cat: "skin", series: "S2", code: "b31r0000", rating: 2, owned: false },
+    { id: 91, nameZh: "紀念碑者", nameEn: "The Monumental", alt: "纪念碑者 神殿之人", cat: "skin", series: "S2", code: "b31s0000", rating: 2, owned: false },
+    { id: 92, nameZh: "瓦根", nameEn: "Wargen", alt: "瓦根", cat: "skin", series: "S2", code: "b31t0000", rating: 2, owned: false },
+    { id: 93, nameZh: "綿羊", nameEn: "Sheep", alt: "绵羊", cat: "pet", series: "S2", code: "b41u0000", rating: 2, owned: false },
+    { id: 94, nameZh: "兔子", nameEn: "Rabbit", alt: "兔子", cat: "pet", series: "S2", code: "b41v0000", rating: 2, owned: false },
+    { id: 95, nameZh: "山羊", nameEn: "Goat", alt: "山羊", cat: "pet", series: "S2", code: "b41w0000", rating: 3, owned: false },
+    { id: 96, nameZh: "蜜蜂", nameEn: "Bee", alt: "蜜蜂", cat: "pet", series: "S2", code: "b41x0000", rating: 3, owned: true, cnId: "CN #96/163" },
+    { id: 97, nameZh: "海龜寶寶", nameEn: "Baby Turtle", alt: "小海龟 海龟宝宝", cat: "pet", series: "S2", code: "b41y0000", rating: 3, owned: false },
+    { id: 98, nameZh: "鐵傀儡", nameEn: "Iron Golem", alt: "铁傀儡", cat: "pet", series: "S2", code: "b41z0000", rating: 5, topRank: 5, owned: true, cnId: "CN #98/137" },
+
+    // Series 3 Hero (#99 - #118)
+    { id: 99, nameZh: "海帶狂熱（英雄）", nameEn: "The Kelptomaniac (Hero)", alt: "海带狂人(英雄) 海带狂热", cat: "hero", series: "S3", code: "c01A1000", rating: 5, owned: false },
+    { id: 100, nameZh: "探險家（英雄）", nameEn: "Explorer (Hero)", alt: "探险家(英雄)", cat: "hero", series: "S3", code: "c01B1000", rating: 5, owned: false },
+    { id: 101, nameZh: "瓦洛莉（英雄）", nameEn: "Valorie (Hero)", alt: "瓦洛莉(英雄) 瓦洛丽", cat: "hero", series: "S3", code: "c01C1000", rating: 5, owned: false },
+    { id: 102, nameZh: "熾足人（英雄）", nameEn: "Strider Warrior (Hero)", alt: "炽足兽战士(英雄) 炽足人", cat: "hero", series: "S3", code: "c01D1000", rating: 5, owned: false },
+    { id: 103, nameZh: "達里安（英雄）", nameEn: "Darian (Hero)", alt: "达里安(英雄)", cat: "hero", series: "S3", code: "c01E1000", rating: 5, owned: false },
+    { id: 104, nameZh: "洛洛（英雄）", nameEn: "Loge (Hero)", alt: "洛格(英雄) 洛洛", cat: "hero", series: "S3", code: "c01F1000", rating: 5, owned: false },
+    { id: 105, nameZh: "骷髏斯凱利（英雄）", nameEn: "Skelly (Hero)", alt: "骷髅斯凯利(英雄)", cat: "hero", series: "S3", code: "c01G1000", rating: 5, owned: false },
+    { id: 106, nameZh: "瓦爾根（英雄）", nameEn: "Wargen (Hero)", alt: "瓦根(英雄) 瓦尔根", cat: "hero", series: "S3", code: "c01H1000", rating: 5, owned: false },
+    { id: 107, nameZh: "安妮卡（英雄）", nameEn: "Annika (Hero)", alt: "安妮卡(英雄)", cat: "hero", series: "S3", code: "c01I1000", rating: 5, owned: false },
+    { id: 108, nameZh: "丹尼（英雄）", nameEn: "Dani (Hero)", alt: "丹尼(英雄)", cat: "hero", series: "S3", code: "c01J1000", rating: 5, owned: true, cnId: "CN #105/163" },
+    { id: 109, nameZh: "冰霜（英雄）", nameEn: "Frosty (Hero)", alt: "冰霜弗罗斯蒂(英雄) 冰霜 冰霜弗罗斯蒂", cat: "hero", series: "S3", code: "c01K1000", rating: 5, owned: false },
+    { id: 110, nameZh: "斯文（英雄）", nameEn: "Sven (Hero)", alt: "斯文(英雄)", cat: "hero", series: "S3", code: "c01L1000", rating: 5, owned: false },
+    { id: 111, nameZh: "努魯（英雄）", nameEn: "Nuru (Hero)", alt: "努鲁(英雄)", cat: "hero", series: "S3", code: "c01M1000", rating: 5, owned: false },
+    { id: 112, nameZh: "艾薇（英雄）", nameEn: "Ivy (Hero)", alt: "艾薇(英雄)", cat: "hero", series: "S3", code: "c01N1000", rating: 5, owned: false },
+    { id: 113, nameZh: "腐化衛士（英雄）", nameEn: "Corrupted Defender (Hero)", alt: "腐化守护者(英雄) 腐化卫士", cat: "hero", series: "S3", code: "c01O1000", rating: 5, owned: false },
+    { id: 114, nameZh: "虛空遠行者（英雄）", nameEn: "Void Voyager (Hero)", alt: "虚空行者(英雄) 虚空远行者", cat: "hero", series: "S3", code: "c01P1000", rating: 5, owned: false },
+    { id: 115, nameZh: "卡瑪爾（英雄）", nameEn: "Qamar (Hero)", alt: "卡马尔(英雄)", cat: "hero", series: "S3", code: "c01Q1000", rating: 5, owned: false },
+    { id: 116, nameZh: "山姆（英雄）", nameEn: "Sam (Hero)", alt: "山姆(英雄)", cat: "hero", series: "S3", code: "c01R1000", rating: 5, owned: false },
+    { id: 117, nameZh: "神殿之人（英雄）", nameEn: "The Monumental (Hero)", alt: "纪念碑者(英雄) 神殿之人(英雄) 紀念碑者", cat: "hero", series: "S3", code: "c01S1000", rating: 5, owned: false },
+    { id: 118, nameZh: "埃舍（英雄）", nameEn: "Eshe (Hero)", alt: "艾希(英雄) 埃舍", cat: "hero", series: "S3", code: "c01T1000", rating: 5, owned: false },
+
+    // Series 4 & 5 (#119 - #144)
+    { id: 119, nameZh: "永恆之刃", nameEn: "Eternal Knife", alt: "永恒之刃", cat: "melee", series: "S4/S5", code: "d01U0000", rating: 4, owned: false },
+    { id: 120, nameZh: "蜂刺劍", nameEn: "Bee Stinger", alt: "蜂刺剑", cat: "melee", series: "S4/S5", code: "d01V0000", rating: 4, owned: false },
+    { id: 121, nameZh: "高地戰斧", nameEn: "Highland Axe", alt: "高地战斧", cat: "melee", series: "S4/S5", code: "d01W0000", rating: 4, owned: false },
+    { id: 122, nameZh: "鑽石鎬", nameEn: "Diamond Pickaxe", alt: "钻石镐", cat: "melee", series: "S4/S5", code: "d01X0000", rating: 4, owned: false },
+    { id: 123, nameZh: "糖分衝刺", nameEn: "Sugar Rush", alt: "糖分冲刺 甜蜜疾箭", cat: "range", series: "S4/S5", code: "d11Y0000", rating: 4, owned: false },
+    { id: 124, nameZh: "殺手弩", nameEn: "Slayer Crossbow", alt: "杀手弩", cat: "range", series: "S4/S5", code: "d11Z0000", rating: 4, owned: false },
+    { id: 125, nameZh: "精英強力弓", nameEn: "Elite Power Bow", alt: "精英强力弓", cat: "range", series: "S4/S5", code: "d1200000", rating: 4, owned: false },
+    { id: 126, nameZh: "幻影弓", nameEn: "Phantom Bow", alt: "幻影弓", cat: "range", series: "S4/S5", code: "d1210000", rating: 4, owned: false },
+    { id: 127, nameZh: "飢餓驚魂", nameEn: "Hungry Horror", alt: "饥饿惊魂", cat: "armor", series: "S4/S5", code: "d2220000", rating: 4, owned: false },
+    { id: 128, nameZh: "凋零裝甲", nameEn: "Wither Armor", alt: "凋零装甲", cat: "armor", series: "S4/S5", code: "d2230000", rating: 4, owned: false },
+    { id: 129, nameZh: "黑狼裝甲", nameEn: "Black Wolf Armor", alt: "黑狼装甲", cat: "armor", series: "S4/S5", code: "d2240000", rating: 4, owned: false },
+    { id: 130, nameZh: "喚魔長袍", nameEn: "Evocation Robe", alt: "唤魔长袍", cat: "armor", series: "S4/S5", code: "d2250000", rating: 3, owned: false },
+    { id: 131, nameZh: "洛格", nameEn: "Loge", alt: "洛格", cat: "skin", series: "S4/S5", code: "d3260000", rating: 2, owned: false },
+    { id: 132, nameZh: "安妮卡", nameEn: "Annika", alt: "安妮卡", cat: "skin", series: "S4/S5", code: "d3270000", rating: 2, owned: false },
+    { id: 133, nameZh: "伊戈爾", nameEn: "Igor", alt: "伊戈尔", cat: "skin", series: "S4/S5", code: "d3280000", rating: 2, owned: false },
+    { id: 134, nameZh: "提姆", nameEn: "Tim", alt: "提姆", cat: "skin", series: "S4/S5", code: "d3290000", rating: 2, owned: false },
+    { id: 135, nameZh: "藍綿羊", nameEn: "Blue Sheep", alt: "蓝绵羊", cat: "pet", series: "S4/S5", code: "d42a0000", rating: 3, owned: false },
+    { id: 136, nameZh: "牛", nameEn: "Cow", alt: "牛", cat: "pet", series: "S4/S5", code: "d42b0000", rating: 3, owned: true },
+    { id: 137, nameZh: "貓", nameEn: "Cat", alt: "猫", cat: "pet", series: "S4/S5", code: "d42c0000", rating: 3, owned: false },
+    { id: 138, nameZh: "羊駝（英雄）", nameEn: "Llama (Hero)", alt: "羊驼(英雄)", cat: "hero", series: "S4/S5", code: "d02d1000", rating: 5, owned: false },
+    { id: 139, nameZh: "梅耶索（英雄）", nameEn: "Mayeso (Hero)", alt: "梅耶斯科", cat: "hero", series: "S4/S5", code: "d02e1000", rating: 5, owned: false },
+    { id: 140, nameZh: "帕克（英雄）", nameEn: "Pake (Hero)", alt: "帕克(英雄)", cat: "hero", series: "S4/S5", code: "d02f1000", rating: 5, topRank: 4, owned: false },
+    { id: 141, nameZh: "安妮卡（英雄・南瓜牧場）", nameEn: "Annika (Hero)", alt: "安妮卡(英雄·南瓜牧场)", cat: "hero", series: "S4/S5", code: "d02g1000", rating: 5, topRank: 4, owned: false },
+    { id: 142, nameZh: "考古學家（英雄）", nameEn: "The Archeologist (Hero)", alt: "考古学家(英雄)", cat: "hero", series: "S4/S5", code: "d02h1000", rating: 5, topRank: 3, owned: false },
+    { id: 143, nameZh: "富埃戈（英雄）", nameEn: "Fuego (Hero)", alt: "富埃戈(英雄)", cat: "hero", series: "S4/S5", code: "d02i1000", rating: 5, topRank: 2, owned: false },
+    { id: 144, nameZh: "雞騎士（傳奇）", nameEn: "Chicken Jockey (Legendary)", alt: "鸡骑士(传奇)", cat: "pet", series: "S5", code: "e42j0000", rating: 6, topRank: 1, owned: true, cnId: "CN #138/163" },
+
+    // Chinese Series 5 Standalone Additions
+    { id: "CN-1", nameZh: "戰士之縛", nameEn: "Fighter's Bindings", alt: "战士之缚", cat: "melee", series: "CN S5", code: "", rating: 5, owned: true },
+    { id: "CN-2", nameZh: "奇特盔甲", nameEn: "Curious Armor", alt: "奇特盔甲", cat: "armor", series: "CN S5", code: "", rating: 5, owned: true },
+    { id: "CN-3", nameZh: "羊毛牛", nameEn: "Woolly Cow", alt: "羊毛牛 宠物", cat: "pet", series: "CN S5", code: "", rating: 5, owned: false },
+    { id: "CN-4", nameZh: "寒冬武士", nameEn: "Winter Warrior", alt: "寒冬武士 皮肤 英雄", cat: "hero", series: "CN S5", code: "", rating: 5, owned: false },
+    { id: "CN-5", nameZh: "空谷回聲", nameEn: "Echo of the Valley", alt: "空谷回声", cat: "range", series: "CN S5", code: "", rating: 5, owned: false },
+    { id: "CN-6", nameZh: "格麗塔", nameEn: "Greta", alt: "格丽塔 皮肤 英雄", cat: "hero", series: "CN S5", code: "", rating: 5, owned: false },
+    { id: "CN-7", nameZh: "元素背袋", nameEn: "Elemental Satchel", alt: "元素背袋 元素背带", cat: "armor", series: "CN S5", code: "f12r0000", rating: 5, owned: true, cnId: "CN #146/163" },
+    { id: "CN-8", nameZh: "莫里斯（英雄）", nameEn: "Morris (Hero)", alt: "莫里斯 英雄卡", cat: "hero", series: "CN S5", code: "", rating: 5, owned: false }
+  ];
+
+  // Embedded snapshot injected automatically on Export HTML
+  const EMBEDDED_SNAPSHOT = /*__EMBEDDED_SNAPSHOT_START__*/null/*__EMBEDDED_SNAPSHOT_END__*/;
+
+  function loadWithSnapshot(key, snapVal, fallback) {
+    const local = store.get(key, null);
+    const hasSnap = Array.isArray(snapVal)
+      ? snapVal.length > 0
+      : (snapVal && typeof snapVal === "object" && Object.keys(snapVal).length > 0);
+    const hasLocal = Array.isArray(local)
+      ? local.length > 0
+      : (local && typeof local === "object" && Object.keys(local).length > 0);
+    if (hasSnap && !hasLocal) {
+      store.set(key, snapVal);
+      return snapVal;
+    }
+    if (local !== null) return local;
+    return hasSnap ? snapVal : fallback;
+  }
+
+  let ownedMap = loadWithSnapshot("mda_owned_v3", EMBEDDED_SNAPSHOT && EMBEDDED_SNAPSHOT.ownedMap, {});
+  let favMap = loadWithSnapshot("mda_fav_v3", EMBEDDED_SNAPSHOT && EMBEDDED_SNAPSHOT.favMap, {});
+  let photoMap = loadWithSnapshot("mda_photos_v3", EMBEDDED_SNAPSHOT && EMBEDDED_SNAPSHOT.photoMap, {});
+  let codeMap = loadWithSnapshot("mda_codes_v3", EMBEDDED_SNAPSHOT && EMBEDDED_SNAPSHOT.codeMap, {});
+  let customCards = loadWithSnapshot("mda_custom_v3", EMBEDDED_SNAPSHOT && EMBEDDED_SNAPSHOT.customCards, []);
+  let combos = loadWithSnapshot("mda_combos_v3", EMBEDDED_SNAPSHOT && EMBEDDED_SNAPSHOT.combos, []);
+
+  let activeFilter = "all";
+  let activeSeries = "all";
+  let activeComboId = null;
+  let editingComboId = null;
+  let comboDraftKeys = [];
+  let editingCardKey = null;
+  let uploadTargetKey = null;
+
+  function cardKey(c) { return String(c.id); }
+
+  function getAllCards() {
+    return [...BASE_CARDS, ...customCards].map(c => {
+      const k = cardKey(c);
+      return {
+        ...c,
+        key: k,
+        code: codeMap[k] !== undefined ? codeMap[k] : (c.code || ""),
+        owned: ownedMap[k] !== undefined ? ownedMap[k] : !!c.owned,
+        fav: !!favMap[k],
+        photo: photoMap[k] !== undefined ? photoMap[k] : (c.photoUrl || "")
+      };
+    });
+  }
+
+  function ratingText(c) {
+    if (c.topRank === 1) return "傳奇 Legendary";
+    if (c.topRank) return `TOP ${c.topRank} 稀有`;
+    if (c.rating >= 5) return "五星 5/5";
+    if (c.rating === 4) return "四星 4/5";
+    if (c.rating === 3) return "三星 3/5";
+    return "二星 2/5";
+  }
+
+  function matchesSingleToken(c, rawTok) {
+    const tok = rawTok.trim().toLowerCase().replace(/^#/, "");
+    if (!tok) return false;
+    const idStr = String(c.id).toLowerCase();
+    // Range query e.g. 1-5 or 98~102
+    const rangeMatch = tok.match(/^(\d+)\s*[-~～]\s*(\d+)$/);
+    if (rangeMatch && typeof c.id === "number") {
+      const lo = Math.min(parseInt(rangeMatch[1], 10), parseInt(rangeMatch[2], 10));
+      const hi = Math.max(parseInt(rangeMatch[1], 10), parseInt(rangeMatch[2], 10));
+      return c.id >= lo && c.id <= hi;
+    }
+    // Pure digits -> exact card number match OR printed Chinese card number match
+    if (/^\d+$/.test(tok)) {
+      const n = String(parseInt(tok, 10));
+      const cnNumMatch = c.cnId ? c.cnId.match(/#(\d+)/) : null;
+      const cnMatch = cnNumMatch && cnNumMatch[1] === n;
+      return idStr === n || idStr === tok || !!cnMatch;
+    }
+    // Exact custom ID match e.g. "cn-1" or "c-1"
+    if (idStr === tok) return true;
+    // Text or barcode search (excluding numeric ID so "1" doesn't match "144")
+    const textHay = `${c.nameZh} ${c.nameEn} ${c.alt || ""} ${c.cnId || ""} ${c.code} ${CAT_LABELS[c.cat] || ""}`.toLowerCase();
+    return textHay.includes(tok);
+  }
+
+  function matchesQuery(c, rawQ) {
+    const q = (rawQ || "").trim().toLowerCase();
+    if (!q) return true;
+    // Support multiple tokens separated by commas/semicolons/Chinese commas, or space-separated numbers/ranges
+    if (/[,，;；、]/.test(q) || /^#?\d+(\s*[-~～]\s*#?\d+)?(\s+#?\d+(\s*[-~～]\s*#?\d+)?)+$/.test(q)) {
+      const tokens = q.split(/[,，;；、]+/).flatMap(part => {
+        const p = part.trim();
+        if (/^#?\d+(\s*[-~～]\s*#?\d+)?(\s+#?\d+(\s*[-~～]\s*#?\d+)?)+$/.test(p)) {
+          return p.split(/\s+/);
+        }
+        return [p];
+      }).filter(Boolean);
+      return tokens.some(tok => matchesSingleToken(c, tok));
+    }
+    return matchesSingleToken(c, q);
+  }
+
+  function getFilteredSortedCards() {
+    const q = document.getElementById("searchInput").value.trim().toLowerCase();
+    const sort = document.getElementById("sortSelect").value;
+    const activeCombo = activeComboId ? combos.find(cb => cb.id === activeComboId) : null;
+    let list = getAllCards().filter(c => {
+      if (activeCombo && !activeCombo.keys.includes(c.key)) return false;
+      if (activeFilter === "owned" && !c.owned) return false;
+      if (activeFilter === "fav" && !c.fav) return false;
+      if (activeFilter === "top5" && !c.topRank) return false;
+      if (activeFilter === "star5" && c.rating < 5) return false;
+      if (["melee", "range", "armor", "skin", "pet", "hero"].includes(activeFilter) && c.cat !== activeFilter) return false;
+      if (activeSeries !== "all") {
+        if (activeSeries === "S4/S5") {
+          if (c.series !== "S4/S5" && c.series !== "S5") return false;
+        } else if (c.series !== activeSeries) {
+          return false;
+        }
+      }
+      if (q && !matchesQuery(c, q)) return false;
+      return true;
+    });
+
+    list.sort((a, b) => {
+      if (sort === "id-asc") {
+        const na = typeof a.id === "number" ? a.id : 900;
+        const nb = typeof b.id === "number" ? b.id : 900;
+        return na - nb || String(a.id).localeCompare(String(b.id));
+      }
+      if (sort === "id-desc") {
+        const na = typeof a.id === "number" ? a.id : 900;
+        const nb = typeof b.id === "number" ? b.id : 900;
+        return nb - na || String(b.id).localeCompare(String(a.id));
+      }
+      if (sort === "rating-desc") {
+        const ra = (a.topRank ? 100 - a.topRank * 5 : a.rating);
+        const rb = (b.topRank ? 100 - b.topRank * 5 : b.rating);
+        return rb - ra;
+      }
+      if (sort === "name-asc") {
+        return a.nameZh.localeCompare(b.nameZh, "zh-Hant");
+      }
+      return 0;
+    });
+    return list;
+  }
+
+  function render() {
+    const all = getAllCards();
+    const list = getFilteredSortedCards();
+    document.getElementById("countInfo").textContent = `顯示 ${list.length} / ${all.length} 張（已擁有 ${all.filter(c => c.owned).length} 張）`;
+    const allBtn = document.querySelector('[data-filter="all"]');
+    if (allBtn) allBtn.textContent = `全部 (${all.length})`;
+
+    renderComboBar();
+    const grid = document.getElementById("cardGrid");
+    grid.innerHTML = "";
+
+    if (!list.length) {
+      grid.innerHTML = `<div class="empty">找不到符合條件的卡片，請試試其他關鍵字或篩選條件。</div>`;
+      return;
+    }
+
+    list.forEach(c => {
+      const cardEl = document.createElement("div");
+      cardEl.className = "card" + (c.topRank === 1 ? " top1" : (c.topRank ? " top-rare" : ""));
+
+      const candidates = getWebImgCandidates(c);
+      const imgSrc = candidates[0] || "";
+      const topBadge = c.topRank ? `<span class="badge-top">${c.topRank === 1 ? "TOP 1 傳奇" : "TOP " + c.topRank}</span>` : "";
+
+      cardEl.innerHTML = `
+        <div class="photo-wrap" data-upload="${c.key}">
+          <img src="${imgSrc}" alt="${c.nameZh}" loading="lazy" referrerpolicy="no-referrer" />
+          <div class="photo-fallback" style="display:none;">
+            <div class="fb-title">${c.nameZh}</div>
+            <div class="fb-sub">${c.nameEn}</div>
+            <div class="fb-hint">點擊上傳實物相片</div>
+          </div>
+          <span class="badge-id">#${c.id}${c.cnId ? ` · ${c.cnId}` : ""}</span>
+          ${topBadge}
+          <span class="badge-cat cat-${c.cat}">${CAT_LABELS[c.cat] || c.cat}</span>
+        </div>
+        <div class="card-body">
+          <div class="name-row">
+            <div>
+              <h3 class="card-name">${c.nameZh}</h3>
+              <p class="card-en">${c.nameEn}</p>
+            </div>
+            <div class="card-badges-right">
+              <button class="btn btn-sm ${c.owned ? "btn-owned" : ""}" data-own="${c.key}">
+                ${c.owned ? "已擁有" : "標記擁有"}
+              </button>
+              <button class="btn btn-sm ${c.fav ? "btn-fav" : ""}" data-fav="${c.key}">
+                ${c.fav ? "已收藏" : "收藏"}
+              </button>
+            </div>
+          </div>
+          <div class="meta-line">
+            <span>系列：${c.series || "自訂"}</span>
+            <span class="rating-label">${ratingText(c)}</span>
+          </div>
+          ${c.code ? `
+            <div class="barcode-box" data-scan="${c.key}" title="點擊開啟全白防反光掃描模式">
+              <svg id="bc-${c.key.replace(/[^a-zA-Z0-9_-]/g, "_")}"></svg>
+              <div class="barcode-text">${c.code}</div>
+            </div>
+          ` : `
+            <div class="barcode-missing">
+              尚未填入背面 8 位元條碼<br/>
+              <button class="btn btn-sm btn-primary" style="margin-top:6px;" data-edit="${c.key}">填入背面條碼</button>
+            </div>
+          `}
+          <div class="card-actions">
+            <button class="btn btn-sm" data-upload="${c.key}">上傳相片</button>
+            <a class="btn btn-sm" style="text-decoration:none;" href="${googleImgSearchUrl(c)}" target="_blank" rel="noopener noreferrer">搜尋網圖</a>
+            <button class="btn btn-sm ${comboDraftKeys.includes(c.key) ? "btn-combo" : ""}" data-toggle-combo="${c.key}">${comboDraftKeys.includes(c.key) ? "已選組合" : "加入組合"}</button>
+            <button class="btn btn-sm" data-edit="${c.key}">編輯</button>
+          </div>
+        </div>
+      `;
+
+      const img = cardEl.querySelector("img");
+      const fb = cardEl.querySelector(".photo-fallback");
+      let imgIdx = 0;
+      img.addEventListener("error", () => {
+        imgIdx += 1;
+        if (imgIdx < candidates.length) {
+          img.src = candidates[imgIdx];
+        } else {
+          img.style.display = "none";
+          fb.style.display = "flex";
+        }
+      });
+
+      if (c.code) {
+        const svgEl = cardEl.querySelector("svg");
+        if (svgEl) renderBarcodeSvg(svgEl, c.code, 42);
+      }
+
+      grid.appendChild(cardEl);
+    });
+  }
+
+  // Event delegation on grid
+  document.getElementById("cardGrid").addEventListener("click", (e) => {
+    const ownBtn = e.target.closest("[data-own]");
+    if (ownBtn) {
+      const k = ownBtn.dataset.own;
+      const card = getAllCards().find(x => x.key === k);
+      ownedMap[k] = !(card && card.owned);
+      store.set("mda_owned_v3", ownedMap);
+      render();
+      return;
+    }
+    const favBtn = e.target.closest("[data-fav]");
+    if (favBtn) {
+      const k = favBtn.dataset.fav;
+      favMap[k] = !favMap[k];
+      store.set("mda_fav_v3", favMap);
+      render();
+      return;
+    }
+    const comboToggleBtn = e.target.closest("[data-toggle-combo]");
+    if (comboToggleBtn) {
+      const k = comboToggleBtn.dataset.toggleCombo;
+      const idx = comboDraftKeys.indexOf(k);
+      if (idx >= 0) comboDraftKeys.splice(idx, 1);
+      else comboDraftKeys.push(k);
+      render();
+      return;
+    }
+    const scanEl = e.target.closest("[data-scan]");
+    if (scanEl) {
+      openScanModal(scanEl.dataset.scan);
+      return;
+    }
+    const editEl = e.target.closest("[data-edit]");
+    if (editEl) {
+      openEditModal(editEl.dataset.edit);
+      return;
+    }
+    const uploadEl = e.target.closest("[data-upload]");
+    if (uploadEl) {
+      uploadTargetKey = uploadEl.dataset.upload;
+      document.getElementById("photoFileInput").value = "";
+      document.getElementById("photoFileInput").click();
+      return;
+    }
+  });
+
+  // File upload handler
+  document.getElementById("photoFileInput").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file || !uploadTargetKey) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      photoMap[uploadTargetKey] = reader.result;
+      store.set("mda_photos_v3", photoMap);
+      render();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // Scan Modal
+  let whiteBgOn = true;
+  let scanningKey = null;
+  function openScanModal(k) {
+    const c = getAllCards().find(x => x.key === k);
+    if (!c || !c.code) return;
+    scanningKey = k;
+    document.getElementById("scanTitle").textContent = `#${c.id}${c.cnId ? ` · ${c.cnId}` : ""} ${c.nameZh}`;
+    document.getElementById("scanMeta").textContent = `${c.nameEn} | ${CAT_LABELS[c.cat] || c.cat} | ${ratingText(c)}`;
+    document.getElementById("scanCodeText").textContent = c.code;
+    const svg = document.getElementById("scanSvg");
+    renderBarcodeSvg(svg, c.code, 100);
+    const w = parseInt(document.getElementById("scanWidthSlider").value, 10);
+    svg.style.width = w + "px";
+    document.getElementById("scanModalBackdrop").classList.add("open");
+    applyWhiteBg();
+  }
+  function applyWhiteBg() {
+    const m = document.getElementById("scanModal");
+    const btn = document.getElementById("toggleWhiteBtn");
+    if (whiteBgOn) {
+      m.classList.add("scan-white");
+      btn.textContent = "純白防反光背景：開";
+    } else {
+      m.classList.remove("scan-white");
+      btn.textContent = "純白防反光背景：關";
+    }
+  }
+  document.getElementById("closeScanBtn").addEventListener("click", () => {
+    document.getElementById("scanModalBackdrop").classList.remove("open");
+  });
+  document.getElementById("toggleWhiteBtn").addEventListener("click", () => {
+    whiteBgOn = !whiteBgOn;
+    applyWhiteBg();
+  });
+  document.getElementById("scanWidthSlider").addEventListener("input", (e) => {
+    const w = e.target.value;
+    document.getElementById("scanWidthVal").textContent = w + "px";
+    document.getElementById("scanSvg").style.width = w + "px";
+  });
+  document.getElementById("scanUploadBtn").addEventListener("click", () => {
+    if (!scanningKey) return;
+    uploadTargetKey = scanningKey;
+    document.getElementById("photoFileInput").value = "";
+    document.getElementById("photoFileInput").click();
+  });
+
+  // Edit Modal
+  function openEditModal(k) {
+    const c = getAllCards().find(x => x.key === k);
+    if (!c) return;
+    editingCardKey = k;
+    document.getElementById("editTitle").textContent = `編輯 #${c.id}${c.cnId ? ` · ${c.cnId}` : ""} ${c.nameZh}`;
+    document.getElementById("editCodeInput").value = c.code || "";
+    document.getElementById("editPhotoUrlInput").value = (photoMap[k] && photoMap[k].startsWith("data:")) ? "" : (photoMap[k] || "");
+    document.getElementById("editModalBackdrop").classList.add("open");
+  }
+  document.getElementById("closeEditBtn").addEventListener("click", () => {
+    document.getElementById("editModalBackdrop").classList.remove("open");
+  });
+  document.getElementById("saveEditBtn").addEventListener("click", () => {
+    if (!editingCardKey) return;
+    const newCode = document.getElementById("editCodeInput").value.trim();
+    const newUrl = document.getElementById("editPhotoUrlInput").value.trim();
+    codeMap[editingCardKey] = newCode;
+    store.set("mda_codes_v3", codeMap);
+    if (newUrl) {
+      photoMap[editingCardKey] = newUrl;
+      store.set("mda_photos_v3", photoMap);
+    }
+    document.getElementById("editModalBackdrop").classList.remove("open");
+    render();
+  });
+  document.getElementById("editUploadLocalBtn").addEventListener("click", () => {
+    if (!editingCardKey) return;
+    uploadTargetKey = editingCardKey;
+    document.getElementById("photoFileInput").value = "";
+    document.getElementById("photoFileInput").click();
+  });
+  document.getElementById("clearPhotoBtn").addEventListener("click", () => {
+    if (!editingCardKey) return;
+    delete photoMap[editingCardKey];
+    store.set("mda_photos_v3", photoMap);
+    document.getElementById("editModalBackdrop").classList.remove("open");
+    render();
+  });
+
+  // Add Custom Card Modal
+  document.getElementById("openAddBtn").addEventListener("click", () => {
+    document.getElementById("addModalBackdrop").classList.add("open");
+  });
+  document.getElementById("closeAddBtn").addEventListener("click", () => {
+    document.getElementById("addModalBackdrop").classList.remove("open");
+  });
+  document.getElementById("saveAddBtn").addEventListener("click", () => {
+    const id = document.getElementById("addIdInput").value.trim() || ("C-" + (customCards.length + 1));
+    const nameZh = document.getElementById("addNameZhInput").value.trim();
+    if (!nameZh) { alert("請輸入中文名稱"); return; }
+    const nameEn = document.getElementById("addNameEnInput").value.trim() || nameZh;
+    const cat = document.getElementById("addCatInput").value;
+    const code = document.getElementById("addCodeInput").value.trim();
+    const photoUrl = document.getElementById("addPhotoUrlInput").value.trim();
+    customCards.push({ id, nameZh, nameEn, cat, series: "自訂", code, photoUrl, rating: 4, owned: true });
+    store.set("mda_custom_v3", customCards);
+    document.getElementById("addModalBackdrop").classList.remove("open");
+    document.getElementById("addIdInput").value = "";
+    document.getElementById("addNameZhInput").value = "";
+    document.getElementById("addNameEnInput").value = "";
+    document.getElementById("addCodeInput").value = "";
+    document.getElementById("addPhotoUrlInput").value = "";
+    render();
+  });
+
+  // Filters & Search
+  document.getElementById("searchInput").addEventListener("input", render);
+  document.getElementById("sortSelect").addEventListener("change", render);
+  document.getElementById("filterBar").addEventListener("click", (e) => {
+    const pill = e.target.closest(".pill");
+    if (!pill) return;
+    document.querySelectorAll("#filterBar .pill").forEach(p => p.classList.remove("active", "active-gold"));
+    activeFilter = pill.dataset.filter;
+    pill.classList.add((activeFilter === "top5" || activeFilter === "star5") ? "active-gold" : "active");
+    render();
+  });
+  document.getElementById("seriesBar").addEventListener("click", (e) => {
+    const pill = e.target.closest(".pill");
+    if (!pill) return;
+    document.querySelectorAll("#seriesBar .pill").forEach(p => p.classList.remove("active"));
+    activeSeries = pill.dataset.series;
+    pill.classList.add("active");
+    render();
+  });
+
+  // Close modals on backdrop click
+  ["scanModalBackdrop", "editModalBackdrop", "addModalBackdrop"].forEach(id => {
+    document.getElementById(id).addEventListener("click", (e) => {
+      if (e.target.id === id) e.target.classList.remove("open");
+    });
+  });
+
+
+  // Combo Bar (always visible so Android users can see & import/create combos immediately)
+  function renderComboBar() {
+    const bar = document.getElementById("comboBar");
+    const listEl = document.getElementById("comboList");
+    const clearBtn = document.getElementById("clearComboFilterBtn");
+    bar.style.display = "block";
+    clearBtn.style.display = activeComboId ? "inline-block" : "none";
+    listEl.innerHTML = "";
+    if (!combos.length) {
+      listEl.innerHTML = `<span class="hint">尚未有組合（如剛傳送檔案至手機，請點上方「匯入組合 / 資料」載入先前匯出的 .html 或 .json 檔）</span>`;
+      return;
+    }
+    combos.forEach(cb => {
+      const chip = document.createElement("div");
+      chip.className = "combo-chip" + (activeComboId === cb.id ? " active" : "");
+      chip.innerHTML = `
+        <span style="cursor:pointer; font-weight:600;" data-select-combo="${cb.id}">${cb.name} (${cb.keys.length})</span>
+        <button title="編輯此組合" style="color:#7dd3fc; font-weight:600;" data-edit-combo="${cb.id}">編輯</button>
+        <button title="刪除此組合" data-del-combo="${cb.id}">x</button>
+      `;
+      listEl.appendChild(chip);
+    });
+  }
+
+  document.getElementById("comboList").addEventListener("click", (e) => {
+    const sel = e.target.closest("[data-select-combo]");
+    if (sel) {
+      const id = sel.dataset.selectCombo;
+      activeComboId = (activeComboId === id) ? null : id;
+      render();
+      return;
+    }
+    const edit = e.target.closest("[data-edit-combo]");
+    if (edit) {
+      const cb = combos.find(x => x.id === edit.dataset.editCombo);
+      if (!cb) return;
+      editingComboId = cb.id;
+      comboDraftKeys = [...cb.keys];
+      document.getElementById("comboModalTitle").textContent = "編輯卡片組合";
+      document.getElementById("saveComboBtn").textContent = "儲存變更";
+      document.getElementById("comboNameInput").value = cb.name;
+      document.getElementById("comboQuickSearch").value = "";
+      renderComboModalContent();
+      document.getElementById("comboModalBackdrop").classList.add("open");
+      return;
+    }
+    const del = e.target.closest("[data-del-combo]");
+    if (del) {
+      const id = del.dataset.delCombo;
+      combos = combos.filter(cb => cb.id !== id);
+      if (activeComboId === id) activeComboId = null;
+      store.set("mda_combos_v3", combos);
+      render();
+    }
+  });
+
+  document.getElementById("clearComboFilterBtn").addEventListener("click", () => {
+    activeComboId = null;
+    render();
+  });
+
+  // Combo Modal
+  function renderComboModalContent() {
+    const all = getAllCards();
+    const byKey = Object.fromEntries(all.map(c => [c.key, c]));
+    document.getElementById("comboSelectedCount").textContent = comboDraftKeys.length;
+    const prev = document.getElementById("comboSelectedPreview");
+    if (!comboDraftKeys.length) {
+      prev.innerHTML = `<span class="hint">可先在主畫面點卡片下方的「加入組合」，或直接點選下方卡片加入</span>`;
+    } else {
+      prev.innerHTML = comboDraftKeys.map(k => {
+        const c = byKey[k];
+        return c ? `<button class="mini-tag" style="cursor:pointer;" data-rm-draft="${c.key}" title="點擊移除">#${c.id} ${c.nameZh} ×</button>` : "";
+      }).join("");
+    }
+    const q = (document.getElementById("comboQuickSearch").value || "").trim().toLowerCase();
+    const qp = document.getElementById("comboQuickPick");
+    const candidates = q
+      ? all.filter(c => matchesQuery(c, q))
+      : all.filter(c => c.fav || c.owned || comboDraftKeys.includes(c.key));
+    qp.innerHTML = candidates.slice(0, 60).map(c => {
+      const picked = comboDraftKeys.includes(c.key);
+      return `<button class="btn btn-sm ${picked ? "btn-combo" : ""}" data-qp="${c.key}">#${c.id} ${c.nameZh}</button>`;
+    }).join("") || `<span class="hint">找不到符合的卡片</span>`;
+  }
+
+  document.getElementById("openComboBtn").addEventListener("click", () => {
+    editingComboId = null;
+    document.getElementById("comboModalTitle").textContent = "建立卡片組合";
+    document.getElementById("saveComboBtn").textContent = "儲存組合";
+    document.getElementById("comboNameInput").value = "";
+    document.getElementById("comboQuickSearch").value = "";
+    renderComboModalContent();
+    document.getElementById("comboModalBackdrop").classList.add("open");
+  });
+  document.getElementById("closeComboBtn").addEventListener("click", () => {
+    editingComboId = null;
+    document.getElementById("comboModalBackdrop").classList.remove("open");
+  });
+  document.getElementById("comboQuickSearch").addEventListener("input", renderComboModalContent);
+  document.getElementById("comboSelectedPreview").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-rm-draft]");
+    if (!b) return;
+    const k = b.dataset.rmDraft;
+    comboDraftKeys = comboDraftKeys.filter(x => x !== k);
+    renderComboModalContent();
+  });
+  document.getElementById("comboQuickPick").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-qp]");
+    if (!b) return;
+    const k = b.dataset.qp;
+    const idx = comboDraftKeys.indexOf(k);
+    if (idx >= 0) comboDraftKeys.splice(idx, 1);
+    else comboDraftKeys.push(k);
+    renderComboModalContent();
+  });
+  document.getElementById("clearComboPickBtn").addEventListener("click", () => {
+    comboDraftKeys = [];
+    renderComboModalContent();
+    render();
+  });
+  document.getElementById("saveComboBtn").addEventListener("click", () => {
+    const name = document.getElementById("comboNameInput").value.trim();
+    if (!name) { alert("請輸入組合名稱"); return; }
+    if (!comboDraftKeys.length) { alert("請至少選取 1 張卡片"); return; }
+    if (editingComboId) {
+      const idx = combos.findIndex(x => x.id === editingComboId);
+      if (idx >= 0) {
+        combos[idx] = { ...combos[idx], name, keys: [...comboDraftKeys] };
+        activeComboId = combos[idx].id;
+      }
+      editingComboId = null;
+    } else {
+      const cb = { id: "combo-" + Date.now(), name, keys: [...comboDraftKeys] };
+      combos.push(cb);
+      activeComboId = cb.id;
+    }
+    store.set("mda_combos_v3", combos);
+    comboDraftKeys = [];
+    document.getElementById("comboNameInput").value = "";
+    document.getElementById("comboModalBackdrop").classList.remove("open");
+    render();
+  });
+
+  // Export Standalone HTML Modal
+  function updateExportSummary() {
+    const embedPhotos = document.getElementById("exportEmbedPhotos").checked;
+    const incFav = document.getElementById("exportIncludeFav").checked;
+    const incCombos = document.getElementById("exportIncludeCombos").checked;
+    const photoCount = Object.keys(photoMap).length;
+    const favCount = Object.values(favMap).filter(Boolean).length;
+    const ownedCount = Object.values(ownedMap).filter(Boolean).length;
+    document.getElementById("exportSummary").innerHTML =
+      `預計內嵌：自訂卡片 ${customCards.length} 張` +
+      (embedPhotos ? `・實物相片/網址 ${photoCount} 張` : "") +
+      (incFav ? `・收藏 ${favCount} 張 / 已擁有 ${ownedCount} 張` : "") +
+      (incCombos ? `・組合 ${combos.length} 組` : "");
+  }
+
+  document.getElementById("openExportBtn").addEventListener("click", () => {
+    updateExportSummary();
+    document.getElementById("exportModalBackdrop").classList.add("open");
+  });
+  document.getElementById("closeExportBtn").addEventListener("click", () => {
+    document.getElementById("exportModalBackdrop").classList.remove("open");
+  });
+  ["exportEmbedPhotos", "exportIncludeFav", "exportIncludeCombos"].forEach(id => {
+    document.getElementById(id).addEventListener("change", updateExportSummary);
+  });
+
+  document.getElementById("doExportBtn").addEventListener("click", () => {
+    const embedPhotos = document.getElementById("exportEmbedPhotos").checked;
+    const incFav = document.getElementById("exportIncludeFav").checked;
+    const incCombos = document.getElementById("exportIncludeCombos").checked;
+    let outName = document.getElementById("exportFilenameInput").value.trim() || "my-minecraft-dungeons-cards.html";
+    if (!outName.toLowerCase().endsWith(".html")) outName += ".html";
+
+    const snapshot = {
+      customCards,
+      codeMap,
+      photoMap: embedPhotos ? photoMap : {},
+      ownedMap: incFav ? ownedMap : {},
+      favMap: incFav ? favMap : {},
+      combos: incCombos ? combos : []
+    };
+
+    // Close the export modal BEFORE serializing the DOM so the exported file opens cleanly
+    document.getElementById("exportModalBackdrop").classList.remove("open");
+
+    // Clone current document HTML and inject embedded snapshot cleanly
+    let docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+    const safeJson = JSON.stringify(snapshot).replace(/<\/script/gi, "<\\/script");
+    const markerRe = /\/\*__EMBEDDED_SNAPSHOT_START__\*\/[\s\S]*?\/\*__EMBEDDED_SNAPSHOT_END__\*\//;
+    docHtml = docHtml.replace(
+      markerRe,
+      "/*__EMBEDDED_SNAPSHOT_START__*/" + safeJson + "/*__EMBEDDED_SNAPSHOT_END__*/"
+    );
+
+    const blob = new Blob([docHtml], { type: "text/html;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = outName;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  // One-click fetch & embed web pictures as Base64 inside the standalone HTML
+  async function fetchImageAsDataUrl(url, timeoutMs = 4500) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const resp = await fetch(url, { mode: "cors", signal: controller.signal });
+      clearTimeout(timer);
+      if (!resp.ok) return null;
+      const blob = await resp.blob();
+      if (!blob.type.startsWith("image/")) return null;
+      return await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    } catch (e) {
+      clearTimeout(timer);
+      return null;
+    }
+  }
+
+  document.getElementById("embedWebImgsBtn").addEventListener("click", async () => {
+    const btn = document.getElementById("embedWebImgsBtn");
+    const statusEl = document.getElementById("embedWebStatus");
+    const all = getAllCards();
+    const targets = all.filter(c => !(photoMap[c.key] && String(photoMap[c.key]).startsWith("data:")));
+    if (!targets.length) {
+      statusEl.style.display = "block";
+      statusEl.textContent = "所有卡片都已內嵌圖片，可直接按下方「匯出獨立 HTML」。";
+      return;
+    }
+    btn.disabled = true;
+    statusEl.style.display = "block";
+    let ok = 0, fail = 0;
+    const batchSize = 6;
+    for (let i = 0; i < targets.length; i += batchSize) {
+      const batch = targets.slice(i, i + batchSize);
+      statusEl.textContent = `正在下載並內嵌網圖：${Math.min(i, targets.length)} / ${targets.length}（成功 ${ok}、略過 ${fail}）...`;
+      await Promise.all(batch.map(async c => {
+        const candidates = getWebImgCandidates(c).filter(u => /^https?:\/\//i.test(u));
+        let found = null;
+        for (const url of candidates) {
+          found = await fetchImageAsDataUrl(url);
+          if (found) break;
+        }
+        if (found) {
+          photoMap[c.key] = found;
+          ok++;
+        } else {
+          fail++;
+        }
+      }));
+    }
+    store.set("mda_photos_v3", photoMap);
+    updateExportSummary();
+    render();
+    btn.disabled = false;
+    statusEl.textContent = `完成！成功內嵌 ${ok} 張網圖，${fail} 張無法直接抓取（CORS 或無網圖）。請按下方「匯出獨立 HTML」儲存離線檔。`;
+  });
+
+  ["comboModalBackdrop", "exportModalBackdrop"].forEach(id => {
+    document.getElementById(id).addEventListener("click", (e) => {
+      if (e.target.id === id) e.target.classList.remove("open");
+    });
+  });
+
+
+  // Export JSON (combos backup)
+  document.getElementById("doExportJsonBtn").addEventListener("click", () => {
+    const payload = { combos };
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "minecraft-dungeons-combos.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
+
+  // Import Modal Logic
+  let parsedImportData = null;
+
+  function extractSnapshotFromText(text) {
+    const trimmed = (text || "").trim();
+    if (!trimmed) return null;
+    // Case 1: Exported HTML containing EMBEDDED_SNAPSHOT marker
+    const markerRe = /\/\*__EMBEDDED_SNAPSHOT_START__\*\/([\s\S]*?)\/\*__EMBEDDED_SNAPSHOT_END__\*\//;
+    const match = trimmed.match(markerRe);
+    if (match && match[1]) {
+      const jsonStr = match[1].trim();
+      if (jsonStr && jsonStr !== "null") {
+        const obj = JSON.parse(jsonStr);
+        if (obj && typeof obj === "object") return obj;
+      }
+    }
+    // Case 2: Raw JSON (array of combos or snapshot object)
+    const parsed = JSON.parse(trimmed);
+    if (Array.isArray(parsed)) {
+      return { combos: parsed };
+    }
+    if (parsed && typeof parsed === "object") {
+      return parsed;
+    }
+    return null;
+  }
+
+  function normalizeImportedCombos(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr
+      .filter(cb => cb && cb.name && Array.isArray(cb.keys))
+      .map(cb => ({
+        id: cb.id || ("combo-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7)),
+        name: String(cb.name).trim(),
+        keys: Array.from(new Set(cb.keys.map(k => String(k))))
+      }));
+  }
+
+  function showImportPreview(data) {
+    const box = document.getElementById("importPreviewBox");
+    if (!data) {
+      box.style.display = "none";
+      return;
+    }
+    const cList = normalizeImportedCombos(data.combos);
+    const favCnt = data.favMap ? Object.values(data.favMap).filter(Boolean).length : 0;
+    const ownCnt = data.ownedMap ? Object.values(data.ownedMap).filter(Boolean).length : 0;
+    const cusCnt = Array.isArray(data.customCards) ? data.customCards.length : 0;
+    const phCnt = data.photoMap ? Object.keys(data.photoMap).length : 0;
+    box.style.display = "block";
+    box.textContent = `已解析檔案內容：組合 ${cList.length} 組・收藏 ${favCnt} 張・已擁有 ${ownCnt} 張・自訂卡片 ${cusCnt} 張・相片 ${phCnt} 張`;
+  }
+
+  document.getElementById("openImportBtn").addEventListener("click", () => {
+    parsedImportData = null;
+    document.getElementById("importFileInput").value = "";
+    document.getElementById("importJsonTextarea").value = "";
+    document.getElementById("importPreviewBox").style.display = "none";
+    document.getElementById("importModeSelect").value = "replace";
+    document.getElementById("importCombosChk").checked = true;
+    document.getElementById("importFavChk").checked = true;
+    document.getElementById("importCustomChk").checked = true;
+    document.getElementById("importPhotosChk").checked = true;
+    document.getElementById("importModalBackdrop").classList.add("open");
+  });
+  document.getElementById("closeImportBtn").addEventListener("click", () => {
+    document.getElementById("importModalBackdrop").classList.remove("open");
+  });
+  document.getElementById("importFileInput").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        parsedImportData = extractSnapshotFromText(reader.result);
+        if (!parsedImportData) {
+          alert("此檔案內找不到可匯入的組合或快照資料。");
+          showImportPreview(null);
+          return;
+        }
+        showImportPreview(parsedImportData);
+      } catch (err) {
+        parsedImportData = null;
+        showImportPreview(null);
+        alert("解析檔案失敗，請確認檔案為匯出的 .html 或有效的 .json。");
+      }
+    };
+    reader.readAsText(file, "utf-8");
+  });
+  document.getElementById("importJsonTextarea").addEventListener("input", (e) => {
+    const val = e.target.value.trim();
+    if (!val) {
+      parsedImportData = null;
+      showImportPreview(null);
+      return;
+    }
+    try {
+      parsedImportData = extractSnapshotFromText(val);
+      showImportPreview(parsedImportData);
+    } catch (err) {
+      parsedImportData = null;
+      showImportPreview(null);
+    }
+  });
+  document.getElementById("doImportBtn").addEventListener("click", () => {
+    if (!parsedImportData) {
+      const text = document.getElementById("importJsonTextarea").value.trim();
+      if (text) {
+        try {
+          parsedImportData = extractSnapshotFromText(text);
+        } catch (err) {
+          alert("JSON 格式錯誤，請檢查貼上的內容。");
+          return;
+        }
+      }
+    }
+    if (!parsedImportData) {
+      alert("請先選擇要匯入的 .html / .json 檔案，或貼上 JSON 內容。");
+      return;
+    }
+
+    const mode = document.getElementById("importModeSelect").value;
+    const doCombos = document.getElementById("importCombosChk").checked;
+    const doFav = document.getElementById("importFavChk").checked;
+    const doCustom = document.getElementById("importCustomChk").checked;
+    const doPhotos = document.getElementById("importPhotosChk").checked;
+
+    const importedSummary = [];
+
+    if (doCombos && Array.isArray(parsedImportData.combos)) {
+      const incoming = normalizeImportedCombos(parsedImportData.combos);
+      if (mode === "replace") {
+        combos = incoming;
+      } else {
+        incoming.forEach(inc => {
+          const existingIdx = combos.findIndex(c => c.id === inc.id || c.name === inc.name);
+          if (existingIdx >= 0) {
+            // Merge card keys without duplicates
+            const mergedKeys = Array.from(new Set([...combos[existingIdx].keys, ...inc.keys]));
+            combos[existingIdx] = { ...combos[existingIdx], keys: mergedKeys };
+          } else {
+            combos.push(inc);
+          }
+        });
+      }
+      store.set("mda_combos_v3", combos);
+      importedSummary.push(`組合 ${incoming.length} 組`);
+    }
+
+    if (doFav) {
+      if (parsedImportData.favMap && typeof parsedImportData.favMap === "object") {
+        favMap = (mode === "replace") ? { ...parsedImportData.favMap } : { ...favMap, ...parsedImportData.favMap };
+        store.set("mda_fav_v3", favMap);
+      }
+      if (parsedImportData.ownedMap && typeof parsedImportData.ownedMap === "object") {
+        ownedMap = (mode === "replace") ? { ...parsedImportData.ownedMap } : { ...ownedMap, ...parsedImportData.ownedMap };
+        store.set("mda_owned_v3", ownedMap);
+      }
+      importedSummary.push("收藏與擁有狀態");
+    }
+
+    if (doCustom) {
+      if (Array.isArray(parsedImportData.customCards)) {
+        if (mode === "replace") {
+          customCards = [...parsedImportData.customCards];
+        } else {
+          const existingIds = new Set(customCards.map(c => String(c.id)));
+          parsedImportData.customCards.forEach(c => {
+            if (!existingIds.has(String(c.id))) customCards.push(c);
+          });
+        }
+        store.set("mda_custom_v3", customCards);
+      }
+      if (parsedImportData.codeMap && typeof parsedImportData.codeMap === "object") {
+        codeMap = (mode === "replace") ? { ...parsedImportData.codeMap } : { ...codeMap, ...parsedImportData.codeMap };
+        store.set("mda_codes_v3", codeMap);
+      }
+      importedSummary.push("自訂卡片與條碼");
+    }
+
+    if (doPhotos && parsedImportData.photoMap && typeof parsedImportData.photoMap === "object") {
+      photoMap = (mode === "replace") ? { ...parsedImportData.photoMap } : { ...photoMap, ...parsedImportData.photoMap };
+      store.set("mda_photos_v3", photoMap);
+      importedSummary.push("相片資料");
+    }
+
+    activeComboId = null;
+    document.getElementById("importModalBackdrop").classList.remove("open");
+    render();
+    alert(importedSummary.length ? `匯入完成：${importedSummary.join("、")}` : "沒有符合勾選條件的資料可匯入。");
+  });
+
+  document.getElementById("importModalBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "importModalBackdrop") e.target.classList.remove("open");
+  });
+
+
+  // Export to PDF Modal Logic (offline vector print)
+  function populatePdfScopeOptions() {
+    const sel = document.getElementById("pdfScopeSelect");
+    // Remove previously appended combo options
+    Array.from(sel.querySelectorAll('option[data-combo-opt="1"]')).forEach(o => o.remove());
+    combos.forEach(cb => {
+      const opt = document.createElement("option");
+      opt.value = "combo:" + cb.id;
+      opt.textContent = `組合：${cb.name}（${cb.keys.length} 張）`;
+      opt.setAttribute("data-combo-opt", "1");
+      sel.appendChild(opt);
+    });
+    if (activeComboId) {
+      sel.value = "combo:" + activeComboId;
+    } else {
+      sel.value = "current";
+    }
+  }
+
+  function getPdfCards() {
+    const scope = document.getElementById("pdfScopeSelect").value;
+    if (scope === "current") return getFilteredSortedCards();
+    const all = getAllCards();
+    if (scope === "owned") return all.filter(c => c.owned);
+    if (scope === "fav") return all.filter(c => c.fav);
+    if (scope === "all") return all;
+    if (scope.startsWith("combo:")) {
+      const id = scope.slice(6);
+      const cb = combos.find(x => x.id === id);
+      return cb ? all.filter(c => cb.keys.includes(c.key)) : [];
+    }
+    return getFilteredSortedCards();
+  }
+
+  function updatePdfSummary() {
+    const cards = getPdfCards();
+    const withCode = cards.filter(c => !!c.code).length;
+    document.getElementById("pdfSummary").textContent =
+      `預計匯出：共 ${cards.length} 張卡片（其中 ${withCode} 張含 Code 128B 條碼）`;
+  }
+
+  function openPdfModal() {
+    populatePdfScopeOptions();
+    updatePdfSummary();
+    document.getElementById("pdfModalBackdrop").classList.add("open");
+  }
+
+  document.getElementById("openPdfBtn").addEventListener("click", openPdfModal);
+  document.getElementById("shortcutPdfBtn").addEventListener("click", () => {
+    document.getElementById("exportModalBackdrop").classList.remove("open");
+    openPdfModal();
+  });
+  document.getElementById("closePdfBtn").addEventListener("click", () => {
+    document.getElementById("pdfModalBackdrop").classList.remove("open");
+  });
+  document.getElementById("pdfScopeSelect").addEventListener("change", updatePdfSummary);
+  document.getElementById("pdfModalBackdrop").addEventListener("click", (e) => {
+    if (e.target.id === "pdfModalBackdrop") e.target.classList.remove("open");
+  });
+
+  document.getElementById("doExportPdfBtn").addEventListener("click", () => {
+    const cards = getPdfCards();
+    if (!cards.length) {
+      alert("目前選取的範圍沒有卡片可匯出。");
+      return;
+    }
+    const cols = document.getElementById("pdfColsSelect").value || "2";
+    const title = document.getElementById("pdfTitleInput").value.trim() || "我的世界：地下城 Arcade 卡牌清單";
+    const showImg = document.getElementById("pdfShowImgChk").checked;
+    const showBc = document.getElementById("pdfShowBarcodeChk").checked;
+
+    const printArea = document.getElementById("printArea");
+    const todayStr = new Date().toLocaleDateString("zh-HK");
+    printArea.innerHTML = `
+      <div class="print-header">
+        <h2>${title}</h2>
+        <span>共 ${cards.length} 張 · ${todayStr}</span>
+      </div>
+      <div class="print-grid print-cols-${cols}" style="--print-cols:${cols};"></div>
+    `;
+
+    const gridEl = printArea.querySelector(".print-grid");
+    const imgWaitPromises = [];
+
+    cards.forEach(c => {
+      const item = document.createElement("div");
+      item.className = "print-card";
+      const candidates = getWebImgCandidates(c);
+      const firstImg = candidates[0] || "";
+      const imgHtml = (showImg && firstImg)
+        ? `<img class="print-img" src="${firstImg}" alt="${c.nameZh}" referrerpolicy="no-referrer" />`
+        : "";
+      const bcHtml = showBc
+        ? (c.code
+            ? `<div class="print-bc-wrap"><svg class="print-bc-svg"></svg><div class="print-bc-text">${c.code}</div></div>`
+            : `<div class="print-bc-empty">尚未填入背面 8 位元條碼</div>`)
+        : "";
+
+      item.innerHTML = `
+        ${bcHtml}
+        <div class="print-card-top">
+          <span>#${c.id}${c.cnId ? ` (${c.cnId})` : ""} · ${c.series || "自訂"}</span>
+          <span class="print-cat">${CAT_LABELS[c.cat] || c.cat}</span>
+        </div>
+        <div class="print-card-body">
+          ${imgHtml}
+          <div class="print-info">
+            <div class="print-name-zh">${c.nameZh}</div>
+            <div class="print-name-en">${c.nameEn}</div>
+            <div class="print-meta">${ratingText(c)}${c.owned ? " · 已擁有" : ""}${c.fav ? " · 收藏" : ""}</div>
+          </div>
+        </div>
+      `;
+
+      if (showImg && firstImg) {
+        const img = item.querySelector("img");
+        let idx = 0;
+        const p = new Promise(resolve => {
+          const timer = setTimeout(resolve, 2500);
+          img.addEventListener("load", () => { clearTimeout(timer); resolve(); });
+          img.addEventListener("error", () => {
+            idx += 1;
+            if (idx < candidates.length) {
+              img.src = candidates[idx];
+            } else {
+              img.style.display = "none";
+              clearTimeout(timer);
+              resolve();
+            }
+          });
+        });
+        imgWaitPromises.push(p);
+      }
+
+      if (showBc && c.code) {
+        const svg = item.querySelector(".print-bc-svg");
+        if (svg) renderBarcodeSvg(svg, c.code, 42);
+      }
+
+      gridEl.appendChild(item);
+    });
+
+    const btn = document.getElementById("doExportPdfBtn");
+    const origText = btn.textContent;
+    btn.textContent = "準備列印版面中...";
+    btn.disabled = true;
+
+    Promise.all(imgWaitPromises).finally(() => {
+      btn.textContent = origText;
+      btn.disabled = false;
+      document.getElementById("pdfModalBackdrop").classList.remove("open");
+      setTimeout(() => { window.print(); }, 120);
+    });
+  });
+
+  // Dark / Light mode toggle (default: dark)
+  function applyTheme(theme) {
+    const isLight = theme === "light";
+    if (isLight) {
+      document.documentElement.setAttribute("data-theme", "light");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    const btn = document.getElementById("themeToggleBtn");
+    if (btn) btn.textContent = isLight ? "深色模式" : "淺色模式";
+  }
+
+  let currentTheme = store.get("mda_theme_v1", "dark");
+  applyTheme(currentTheme);
+  document.getElementById("themeToggleBtn").addEventListener("click", () => {
+    currentTheme = (currentTheme === "light") ? "dark" : "light";
+    store.set("mda_theme_v1", currentTheme);
+    applyTheme(currentTheme);
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

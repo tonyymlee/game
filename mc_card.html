@@ -24,6 +24,71 @@
     --legendary: #facc15;
   }
 
+  :root[data-theme="light"] {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --surface-2: #e2e8f0;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+  }
+  :root[data-theme="light"] header {
+    background: linear-gradient(135deg, #ffffff 0%, #e2e8f0 100%);
+  }
+  :root[data-theme="light"] .btn:hover { background: #e2e8f0; border-color: #94a3b8; }
+  :root[data-theme="light"] .btn-owned {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: #059669;
+    color: #047857;
+  }
+  :root[data-theme="light"] .btn-fav {
+    background: rgba(245, 158, 11, 0.14);
+    border-color: #d97706;
+    color: #b45309;
+  }
+  :root[data-theme="light"] .btn-combo {
+    background: rgba(2, 132, 199, 0.12);
+    border-color: #0284c7;
+    color: #0369a1;
+  }
+  :root[data-theme="light"] .meta-line { color: #334155; }
+  :root[data-theme="light"] .rating-label { color: #b45309; }
+  :root[data-theme="light"] .photo-wrap,
+  :root[data-theme="light"] .photo-wrap img { background: #e2e8f0; }
+  :root[data-theme="light"] .photo-fallback {
+    background: linear-gradient(145deg, #e2e8f0 0%, #cbd5e1 100%);
+  }
+  :root[data-theme="light"] .photo-fallback .fb-hint {
+    color: #334155;
+    border-color: #64748b;
+  }
+  :root[data-theme="light"] .barcode-missing {
+    background: #f8fafc;
+    color: #475569;
+  }
+  :root[data-theme="light"] .mini-tag {
+    background: #e2e8f0;
+    color: #0f172a;
+  }
+  :root[data-theme="light"] .combo-chip.active {
+    background: rgba(2, 132, 199, 0.14);
+    border-color: #0284c7;
+  }
+  :root[data-theme="light"] .pill:hover { color: #0f172a; border-color: #94a3b8; }
+  :root[data-theme="light"] .pill.active-gold {
+    background: #ca8a04;
+    border-color: #a16207;
+    color: #ffffff;
+  }
+  :root[data-theme="light"] #importPreviewBox {
+    color: #0369a1 !important;
+    background: #e0f2fe !important;
+  }
+  :root[data-theme="light"] #embedWebStatus {
+    color: #0369a1 !important;
+    background: #e0f2fe !important;
+  }
+
   * { box-sizing: border-box; }
   html, body {
     margin: 0;
@@ -103,6 +168,10 @@
   }
   @media (max-width: 640px) {
     .controls { grid-template-columns: 1fr; }
+    .barcode-box svg {
+      width: 5cm;
+      max-width: 100%;
+    }
   }
 
   input[type="text"], select {
@@ -694,6 +763,7 @@
         <button class="btn btn-primary" id="openExportBtn">匯出 HTML</button>
         <button class="btn" id="openPdfBtn">匯出 PDF</button>
         <button class="btn" id="openAddBtn">+ 新增自訂卡片</button>
+        <button class="btn" id="themeToggleBtn">淺色模式</button>
       </div>
     </div>
 
@@ -712,6 +782,7 @@
       <button class="pill" data-filter="owned">已擁有</button>
       <button class="pill" data-filter="fav">收藏</button>
       <button class="pill" data-filter="top5">TOP 5 最珍貴</button>
+      <button class="pill" data-filter="star5">五星 5/5</button>
       <button class="pill" data-filter="melee">近戰 Melee</button>
       <button class="pill" data-filter="range">遠程 Range</button>
       <button class="pill" data-filter="armor">盔甲 Armor</button>
@@ -1395,6 +1466,7 @@
       if (activeFilter === "owned" && !c.owned) return false;
       if (activeFilter === "fav" && !c.fav) return false;
       if (activeFilter === "top5" && !c.topRank) return false;
+      if (activeFilter === "star5" && c.rating < 5) return false;
       if (["melee", "range", "armor", "skin", "pet", "hero"].includes(activeFilter) && c.cat !== activeFilter) return false;
       if (activeSeries !== "all") {
         if (activeSeries === "S4/S5") {
@@ -1709,7 +1781,7 @@
     if (!pill) return;
     document.querySelectorAll("#filterBar .pill").forEach(p => p.classList.remove("active", "active-gold"));
     activeFilter = pill.dataset.filter;
-    pill.classList.add(activeFilter === "top5" ? "active-gold" : "active");
+    pill.classList.add((activeFilter === "top5" || activeFilter === "star5") ? "active-gold" : "active");
     render();
   });
   document.getElementById("seriesBar").addEventListener("click", (e) => {
@@ -2370,6 +2442,26 @@
       document.getElementById("pdfModalBackdrop").classList.remove("open");
       setTimeout(() => { window.print(); }, 120);
     });
+  });
+
+  // Dark / Light mode toggle (default: dark)
+  function applyTheme(theme) {
+    const isLight = theme === "light";
+    if (isLight) {
+      document.documentElement.setAttribute("data-theme", "light");
+    } else {
+      document.documentElement.removeAttribute("data-theme");
+    }
+    const btn = document.getElementById("themeToggleBtn");
+    if (btn) btn.textContent = isLight ? "深色模式" : "淺色模式";
+  }
+
+  let currentTheme = store.get("mda_theme_v1", "dark");
+  applyTheme(currentTheme);
+  document.getElementById("themeToggleBtn").addEventListener("click", () => {
+    currentTheme = (currentTheme === "light") ? "dark" : "light";
+    store.set("mda_theme_v1", currentTheme);
+    applyTheme(currentTheme);
   });
 
   render();
