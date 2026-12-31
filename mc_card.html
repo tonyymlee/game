@@ -588,6 +588,55 @@
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
+    align-items: center;
+  }
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 12px 5px 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .theme-switch input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .theme-slider {
+    position: relative;
+    width: 40px;
+    height: 22px;
+    background: #334155;
+    border-radius: 999px;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+  .theme-slider::before {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    left: 3px;
+    top: 3px;
+    background: #f8fafc;
+    border-radius: 50%;
+    transition: transform 0.2s;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  }
+  .theme-switch input:checked + .theme-slider {
+    background: #f59e0b;
+  }
+  .theme-switch input:checked + .theme-slider::before {
+    transform: translateX(18px);
+    background: #ffffff;
   }
   .card-badges-right {
     display: flex;
@@ -763,7 +812,11 @@
         <button class="btn btn-primary" id="openExportBtn">匯出 HTML</button>
         <button class="btn" id="openPdfBtn">匯出 PDF</button>
         <button class="btn" id="openAddBtn">+ 新增自訂卡片</button>
-        <button class="btn" id="themeToggleBtn">淺色模式</button>
+        <label class="theme-switch" title="切換深色 / 淺色模式">
+          <input type="checkbox" id="themeToggleInput" />
+          <span class="theme-slider"></span>
+          <span class="theme-label" id="themeLabel">深色</span>
+        </label>
       </div>
     </div>
 
@@ -1383,6 +1436,7 @@
   let combos = loadWithSnapshot("mda_combos_v3", EMBEDDED_SNAPSHOT && EMBEDDED_SNAPSHOT.combos, []);
 
   let activeFilter = "all";
+  let star5Only = false;
   let activeSeries = "all";
   let activeComboId = null;
   let editingComboId = null;
@@ -1466,7 +1520,7 @@
       if (activeFilter === "owned" && !c.owned) return false;
       if (activeFilter === "fav" && !c.fav) return false;
       if (activeFilter === "top5" && !c.topRank) return false;
-      if (activeFilter === "star5" && c.rating < 5) return false;
+      if (star5Only && c.rating < 5) return false;
       if (["melee", "range", "armor", "skin", "pet", "hero"].includes(activeFilter) && c.cat !== activeFilter) return false;
       if (activeSeries !== "all") {
         if (activeSeries === "S4/S5") {
@@ -1779,9 +1833,16 @@
   document.getElementById("filterBar").addEventListener("click", (e) => {
     const pill = e.target.closest(".pill");
     if (!pill) return;
-    document.querySelectorAll("#filterBar .pill").forEach(p => p.classList.remove("active", "active-gold"));
-    activeFilter = pill.dataset.filter;
-    pill.classList.add((activeFilter === "top5" || activeFilter === "star5") ? "active-gold" : "active");
+    const f = pill.dataset.filter;
+    if (f === "star5") {
+      star5Only = !star5Only;
+      pill.classList.toggle("active-gold", star5Only);
+      render();
+      return;
+    }
+    document.querySelectorAll('#filterBar .pill:not([data-filter="star5"])').forEach(p => p.classList.remove("active", "active-gold"));
+    activeFilter = f;
+    pill.classList.add(activeFilter === "top5" ? "active-gold" : "active");
     render();
   });
   document.getElementById("seriesBar").addEventListener("click", (e) => {
@@ -2444,7 +2505,7 @@
     });
   });
 
-  // Dark / Light mode toggle (default: dark)
+  // Dark / Light mode switch (default: dark)
   function applyTheme(theme) {
     const isLight = theme === "light";
     if (isLight) {
@@ -2452,14 +2513,16 @@
     } else {
       document.documentElement.removeAttribute("data-theme");
     }
-    const btn = document.getElementById("themeToggleBtn");
-    if (btn) btn.textContent = isLight ? "深色模式" : "淺色模式";
+    const input = document.getElementById("themeToggleInput");
+    const label = document.getElementById("themeLabel");
+    if (input) input.checked = isLight;
+    if (label) label.textContent = isLight ? "淺色" : "深色";
   }
 
   let currentTheme = store.get("mda_theme_v1", "dark");
   applyTheme(currentTheme);
-  document.getElementById("themeToggleBtn").addEventListener("click", () => {
-    currentTheme = (currentTheme === "light") ? "dark" : "light";
+  document.getElementById("themeToggleInput").addEventListener("change", (e) => {
+    currentTheme = e.target.checked ? "light" : "dark";
     store.set("mda_theme_v1", currentTheme);
     applyTheme(currentTheme);
   });
