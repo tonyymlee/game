@@ -385,6 +385,13 @@
     cursor: pointer;
     border: 1px solid #cbd5e1;
   }
+  .barcode-top {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    padding: 8px 6px 6px;
+  }
   .barcode-box svg {
     width: 100%;
     height: 44px;
@@ -1584,6 +1591,17 @@
       const topBadge = c.topRank ? `<span class="badge-top">${c.topRank === 1 ? "TOP 1 傳奇" : "TOP " + c.topRank}</span>` : "";
 
       cardEl.innerHTML = `
+        ${c.code ? `
+          <div class="barcode-box barcode-top" data-scan="${c.key}" title="點擊開啟全白防反光掃描模式">
+            <svg id="bc-${c.key.replace(/[^a-zA-Z0-9_-]/g, "_")}"></svg>
+            <div class="barcode-text">${c.code}</div>
+          </div>
+        ` : `
+          <div class="barcode-missing barcode-top">
+            尚未填入背面 8 位元條碼<br/>
+            <button class="btn btn-sm btn-primary" style="margin-top:6px;" data-edit="${c.key}">填入背面條碼</button>
+          </div>
+        `}
         <div class="photo-wrap" data-upload="${c.key}">
           <img src="${imgSrc}" alt="${c.nameZh}" loading="lazy" referrerpolicy="no-referrer" />
           <div class="photo-fallback" style="display:none;">
@@ -1614,17 +1632,6 @@
             <span>系列：${c.series || "自訂"}</span>
             <span class="rating-label">${ratingText(c)}</span>
           </div>
-          ${c.code ? `
-            <div class="barcode-box" data-scan="${c.key}" title="點擊開啟全白防反光掃描模式">
-              <svg id="bc-${c.key.replace(/[^a-zA-Z0-9_-]/g, "_")}"></svg>
-              <div class="barcode-text">${c.code}</div>
-            </div>
-          ` : `
-            <div class="barcode-missing">
-              尚未填入背面 8 位元條碼<br/>
-              <button class="btn btn-sm btn-primary" style="margin-top:6px;" data-edit="${c.key}">填入背面條碼</button>
-            </div>
-          `}
           <div class="card-actions">
             <button class="btn btn-sm" data-upload="${c.key}">上傳相片</button>
             <a class="btn btn-sm" style="text-decoration:none;" href="${googleImgSearchUrl(c)}" target="_blank" rel="noopener noreferrer">搜尋網圖</a>
