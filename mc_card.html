@@ -168,10 +168,6 @@
   }
   @media (max-width: 640px) {
     .controls { grid-template-columns: 1fr; }
-    .barcode-box svg {
-      width: 5cm;
-      max-width: 100%;
-    }
   }
 
   input[type="text"], select {
@@ -390,10 +386,16 @@
     border: 1px solid #cbd5e1;
   }
   .barcode-box svg {
-    width: 99.7%;
+    width: 89.7%;
     height: 44px;
     margin: 0 auto;
     display: block;
+  }
+  @media (max-width: 640px) {
+    .barcode-box svg {
+      width: 4.5cm;
+      max-width: 100%;
+    }
   }
   .barcode-text {
     color: #0f172a;
