@@ -1915,6 +1915,9 @@
       combos: incCombos ? combos : []
     };
 
+    // Close the export modal BEFORE serializing the DOM so the exported file opens cleanly
+    document.getElementById("exportModalBackdrop").classList.remove("open");
+
     // Clone current document HTML and inject embedded snapshot cleanly
     let docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
     const safeJson = JSON.stringify(snapshot).replace(/<\/script/gi, "<\\/script");
@@ -1933,7 +1936,6 @@
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    document.getElementById("exportModalBackdrop").classList.remove("open");
   });
 
   // One-click fetch & embed web pictures as Base64 inside the standalone HTML
