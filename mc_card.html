@@ -2725,7 +2725,7 @@
     if (!e.target.closest(".menu-wrap")) closeMenu();
   });
 
-  // Dynamic on-screen barcode length slider (saved in localStorage)
+  // Dynamic on-screen barcode length slider (always resets to 81% on refresh)
   const cardBcSlider = document.getElementById("cardBcWidthSlider");
   const cardBcVal = document.getElementById("cardBcWidthVal");
   const defaultBcPct = 81;
@@ -2735,12 +2735,9 @@
     cardBcSlider.value = String(clamped);
     cardBcVal.textContent = clamped + "%";
   }
-  const savedBcWidth = store.get("mda_bc_width_pct_v2", defaultBcPct);
-  applyCardBcWidth(savedBcWidth);
+  applyCardBcWidth(defaultBcPct);
   cardBcSlider.addEventListener("input", (e) => {
-    const val = parseInt(e.target.value, 10);
-    applyCardBcWidth(val);
-    store.set("mda_bc_width_pct_v2", val);
+    applyCardBcWidth(parseInt(e.target.value, 10));
   });
 
   render();
