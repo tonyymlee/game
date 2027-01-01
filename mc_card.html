@@ -886,7 +886,7 @@
             <button class="btn" id="openPdfBtn">匯出 PDF</button>
           </div>
         </div>
-        <h1>我的世界：地下城 Arcade</h1>
+        <h1>我的世界：地下城</h1>
       </div>
       <div class="header-actions">
         <button class="btn" id="openAddBtn">+ 新增自訂卡片</button>
@@ -2725,12 +2725,12 @@
     cardBcSlider.value = String(clamped);
     cardBcVal.textContent = clamped + "%";
   }
-  const savedBcWidth = store.get("mda_bc_width_pct_v1", defaultBcPct);
+  const savedBcWidth = store.get("mda_bc_width_pct_v2", defaultBcPct);
   applyCardBcWidth(savedBcWidth);
   cardBcSlider.addEventListener("input", (e) => {
     const val = parseInt(e.target.value, 10);
     applyCardBcWidth(val);
-    store.set("mda_bc_width_pct_v1", val);
+    store.set("mda_bc_width_pct_v2", val);
   });
 
   render();
