@@ -1705,9 +1705,9 @@
             <span class="rating-label">${ratingText(c)}</span>
           </div>
           <div class="card-actions">
-            <button class="btn btn-sm" data-upload="${c.key}">上傳相片</button>
-            <a class="btn btn-sm" style="text-decoration:none;" href="${googleImgSearchUrl(c)}" target="_blank" rel="noopener noreferrer">搜尋網圖</a>
-            <button class="btn btn-sm ${comboDraftKeys.includes(c.key) ? "btn-combo" : ""}" data-toggle-combo="${c.key}">${comboDraftKeys.includes(c.key) ? "已選組合" : "加入組合"}</button>
+            <button class="btn btn-sm" data-upload="${c.key}">上傳</button>
+            <a class="btn btn-sm" style="text-decoration:none;" href="${googleImgSearchUrl(c)}" target="_blank" rel="noopener noreferrer">搜尋</a>
+            <button class="btn btn-sm ${comboDraftKeys.includes(c.key) ? "btn-combo" : ""}" data-toggle-combo="${c.key}">${comboDraftKeys.includes(c.key) ? "已選" : "加組"}</button>
             <button class="btn btn-sm" data-edit="${c.key}">編輯</button>
           </div>
         </div>
