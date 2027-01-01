@@ -116,15 +116,18 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
+    gap: 10px;
+    flex-wrap: nowrap;
   }
 
   h1 {
     margin: 0;
-    font-size: 1.35rem;
+    font-size: clamp(1.05rem, 4.5vw, 1.35rem);
     line-height: 1.3;
     letter-spacing: 0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .subtitle {
@@ -655,8 +658,9 @@
   .header-actions {
     display: flex;
     gap: 8px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
+    flex-shrink: 0;
   }
   .theme-switch {
     display: inline-flex;
@@ -884,12 +888,12 @@
             <button class="btn" id="openImportBtn">匯入組合 / 資料</button>
             <button class="btn btn-primary" id="openExportBtn">匯出 HTML</button>
             <button class="btn" id="openPdfBtn">匯出 PDF</button>
+            <button class="btn" id="openAddBtn">+ 新增自訂卡片</button>
           </div>
         </div>
         <h1>我的世界：地下城</h1>
       </div>
       <div class="header-actions">
-        <button class="btn" id="openAddBtn">+ 新增自訂卡片</button>
         <label class="theme-switch" title="切換深色 / 淺色模式">
           <input type="checkbox" id="themeToggleInput">
           <span class="theme-slider"></span>
