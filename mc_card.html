@@ -392,7 +392,7 @@
     padding: 8px 6px 6px;
   }
   .barcode-box svg {
-    width: var(--bc-width, 95%);
+    width: var(--bc-width, 81%);
     max-width: 100%;
     height: 44px;
     margin: 0 auto;
@@ -910,22 +910,13 @@
 
     <div class="bc-slider-bar">
       <label for="cardBcWidthSlider" style="white-space:nowrap; font-weight:600;">條碼長度</label>
-      <input type="range" id="cardBcWidthSlider" min="50" max="100" step="1" value="87">
-      <span class="bc-slider-val" id="cardBcWidthVal">87%</span>
+      <input type="range" id="cardBcWidthSlider" min="50" max="100" step="1" value="81">
+      <span class="bc-slider-val" id="cardBcWidthVal">81%</span>
     </div>
 
     <div class="filters" id="filterBar">
-      <button class="pill active" data-filter="all">全部 (152)</button>
-      <button class="pill" data-filter="owned">已擁有</button>
-      <button class="pill" data-filter="fav">收藏</button>
-      <button class="pill" data-filter="top5">TOP 5 最珍貴</button>
+      <button class="pill active" id="filterCycleBtn" data-filter-cycle="1">全部 (152) ↻</button>
       <button class="pill" data-filter="star5">五星 5/5</button>
-      <button class="pill" data-filter="melee">近戰 Melee</button>
-      <button class="pill" data-filter="range">遠程 Range</button>
-      <button class="pill" data-filter="armor">盔甲 Armor</button>
-      <button class="pill" data-filter="skin">外觀 Skin</button>
-      <button class="pill" data-filter="pet">寵物 Pet</button>
-      <button class="pill" data-filter="hero">英雄 Hero</button>
     </div>
     <div class="filters" id="seriesBar" style="padding-top:6px;">
       <button class="pill active" data-series="all">全部彈數 (S1–S5)</button>
@@ -1656,8 +1647,7 @@
     const all = getAllCards();
     const list = getFilteredSortedCards();
     document.getElementById("countInfo").textContent = `顯示 ${list.length} / ${all.length} 張（已擁有 ${all.filter(c => c.owned).length} 張）`;
-    const allBtn = document.querySelector('[data-filter="all"]');
-    if (allBtn) allBtn.textContent = `全部 (${all.length})`;
+    updateFilterCycleBtn(all.length);
 
     renderComboBar();
     const grid = document.getElementById("cardGrid");
@@ -1925,20 +1915,43 @@
   // Filters & Search
   document.getElementById("searchInput").addEventListener("input", render);
   document.getElementById("sortSelect").addEventListener("change", render);
+  const FILTER_OPTIONS = [
+    { key: "all", label: (cnt) => `全部 (${cnt}) ↻` },
+    { key: "owned", label: () => "已擁有 ↻" },
+    { key: "fav", label: () => "收藏 ↻" },
+    { key: "top5", label: () => "TOP 5 最珍貴 ↻" },
+    { key: "melee", label: () => "近戰 Melee ↻" },
+    { key: "range", label: () => "遠程 Range ↻" },
+    { key: "armor", label: () => "盔甲 Armor ↻" },
+    { key: "skin", label: () => "外觀 Skin ↻" },
+    { key: "pet", label: () => "寵物 Pet ↻" },
+    { key: "hero", label: () => "英雄 Hero ↻" }
+  ];
+
+  function updateFilterCycleBtn(totalCount) {
+    const btn = document.getElementById("filterCycleBtn");
+    if (!btn) return;
+    const opt = FILTER_OPTIONS.find(o => o.key === activeFilter) || FILTER_OPTIONS[0];
+    btn.textContent = opt.label(totalCount);
+    btn.classList.remove("active", "active-gold");
+    btn.classList.add(activeFilter === "top5" ? "active-gold" : "active");
+  }
+
   document.getElementById("filterBar").addEventListener("click", (e) => {
     const pill = e.target.closest(".pill");
     if (!pill) return;
-    const f = pill.dataset.filter;
-    if (f === "star5") {
+    if (pill.dataset.filter === "star5") {
       star5Only = !star5Only;
       pill.classList.toggle("active-gold", star5Only);
       render();
       return;
     }
-    document.querySelectorAll('#filterBar .pill:not([data-filter="star5"])').forEach(p => p.classList.remove("active", "active-gold"));
-    activeFilter = f;
-    pill.classList.add(activeFilter === "top5" ? "active-gold" : "active");
-    render();
+    if (pill.id === "filterCycleBtn") {
+      const idx = FILTER_OPTIONS.findIndex(o => o.key === activeFilter);
+      const nextIdx = (idx + 1) % FILTER_OPTIONS.length;
+      activeFilter = FILTER_OPTIONS[nextIdx].key;
+      render();
+    }
   });
   document.getElementById("seriesBar").addEventListener("click", (e) => {
     const pill = e.target.closest(".pill");
@@ -2705,7 +2718,7 @@
   // Dynamic on-screen barcode length slider (saved in localStorage)
   const cardBcSlider = document.getElementById("cardBcWidthSlider");
   const cardBcVal = document.getElementById("cardBcWidthVal");
-  const defaultBcPct = window.matchMedia("(max-width: 640px)").matches ? 87 : 95;
+  const defaultBcPct = 81;
   function applyCardBcWidth(pct) {
     const clamped = Math.max(50, Math.min(100, parseInt(pct, 10) || defaultBcPct));
     document.documentElement.style.setProperty("--bc-width", clamped + "%");
