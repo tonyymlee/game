@@ -392,16 +392,11 @@
     padding: 8px 6px 6px;
   }
   .barcode-box svg {
-    width: 95%;
+    width: var(--bc-width, 95%);
+    max-width: 100%;
     height: 44px;
     margin: 0 auto;
     display: block;
-  }
-  @media (max-width: 640px) {
-    .barcode-box svg {
-      width: 87.1%;
-      max-width: 100%;
-    }
   }
   .barcode-text {
     color: #0f172a;
@@ -591,6 +586,71 @@
     color: #cbd5e1;
     border-radius: 6px;
     padding: 3px 7px;
+  }
+  .title-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .menu-wrap {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .menu-icon-btn {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+  }
+  .menu-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    min-width: 190px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 8px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+    z-index: 900;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .menu-dropdown.open {
+    display: flex;
+  }
+  .menu-dropdown .btn {
+    width: 100%;
+    text-align: left;
+  }
+  .bc-slider-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .bc-slider-bar input[type="range"] {
+    flex: 1;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+  .bc-slider-val {
+    min-width: 42px;
+    text-align: right;
+    font-weight: 700;
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
   }
   .header-actions {
     display: flex;
@@ -810,15 +870,25 @@
 <div class="app">
   <header>
     <div class="title-row">
-      <div>
+      <div class="title-left">
+        <div class="menu-wrap">
+          <button class="btn menu-icon-btn" id="menuToggleBtn" type="button" aria-label="開啟選單" aria-expanded="false" title="選單">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="4" y1="12" x2="20" y2="12"></line>
+              <line x1="4" y1="18" x2="20" y2="18"></line>
+            </svg>
+          </button>
+          <div class="menu-dropdown" id="menuDropdown">
+            <button class="btn btn-combo" id="openComboBtn">建立組合</button>
+            <button class="btn" id="openImportBtn">匯入組合 / 資料</button>
+            <button class="btn btn-primary" id="openExportBtn">匯出 HTML</button>
+            <button class="btn" id="openPdfBtn">匯出 PDF</button>
+          </div>
+        </div>
         <h1>我的世界：地下城 Arcade</h1>
-        <p class="subtitle">全 152 張中文圖鑑（完整收錄第 1–5 彈 S1–S5 及中文版新增卡）・純文字標籤無 Emoji・離線 Code 128B 條碼掃描器</p>
       </div>
       <div class="header-actions">
-        <button class="btn btn-combo" id="openComboBtn">建立組合</button>
-        <button class="btn" id="openImportBtn">匯入組合 / 資料</button>
-        <button class="btn btn-primary" id="openExportBtn">匯出 HTML</button>
-        <button class="btn" id="openPdfBtn">匯出 PDF</button>
         <button class="btn" id="openAddBtn">+ 新增自訂卡片</button>
         <label class="theme-switch" title="切換深色 / 淺色模式">
           <input type="checkbox" id="themeToggleInput">
@@ -836,6 +906,12 @@
         <option value="id-desc">排序：編號降序 (144→1)</option>
         <option value="name-asc">排序：名稱 (A→Z)</option>
       </select>
+    </div>
+
+    <div class="bc-slider-bar">
+      <label for="cardBcWidthSlider" style="white-space:nowrap; font-weight:600;">條碼長度</label>
+      <input type="range" id="cardBcWidthSlider" min="50" max="100" step="1" value="87">
+      <span class="bc-slider-val" id="cardBcWidthVal">87%</span>
     </div>
 
     <div class="filters" id="filterBar">
@@ -2605,6 +2681,43 @@
     currentTheme = e.target.checked ? "light" : "dark";
     store.set("mda_theme_v1", currentTheme);
     applyTheme(currentTheme);
+  });
+
+  // Top-left menu dropdown toggle
+  const menuToggleBtn = document.getElementById("menuToggleBtn");
+  const menuDropdown = document.getElementById("menuDropdown");
+  function closeMenu() {
+    menuDropdown.classList.remove("open");
+    menuToggleBtn.setAttribute("aria-expanded", "false");
+  }
+  menuToggleBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const isOpen = menuDropdown.classList.toggle("open");
+    menuToggleBtn.setAttribute("aria-expanded", String(isOpen));
+  });
+  menuDropdown.addEventListener("click", (e) => {
+    if (e.target.closest("button")) closeMenu();
+  });
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".menu-wrap")) closeMenu();
+  });
+
+  // Dynamic on-screen barcode length slider (saved in localStorage)
+  const cardBcSlider = document.getElementById("cardBcWidthSlider");
+  const cardBcVal = document.getElementById("cardBcWidthVal");
+  const defaultBcPct = window.matchMedia("(max-width: 640px)").matches ? 87 : 95;
+  function applyCardBcWidth(pct) {
+    const clamped = Math.max(50, Math.min(100, parseInt(pct, 10) || defaultBcPct));
+    document.documentElement.style.setProperty("--bc-width", clamped + "%");
+    cardBcSlider.value = String(clamped);
+    cardBcVal.textContent = clamped + "%";
+  }
+  const savedBcWidth = store.get("mda_bc_width_pct_v1", defaultBcPct);
+  applyCardBcWidth(savedBcWidth);
+  cardBcSlider.addEventListener("input", (e) => {
+    const val = parseInt(e.target.value, 10);
+    applyCardBcWidth(val);
+    store.set("mda_bc_width_pct_v1", val);
   });
 
   render();
