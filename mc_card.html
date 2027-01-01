@@ -919,12 +919,7 @@
       <button class="pill" data-filter="star5">五星 5/5</button>
     </div>
     <div class="filters" id="seriesBar" style="padding-top:6px;">
-      <button class="pill active" data-series="all">全部彈數 (S1–S5)</button>
-      <button class="pill" data-series="S1">第 1 彈 S1 (#1–60)</button>
-      <button class="pill" data-series="S2">第 2 彈 S2 (#61–98)</button>
-      <button class="pill" data-series="S3">第 3 彈 S3 (#99–118)</button>
-      <button class="pill" data-series="S4/S5">第 4/5 彈 S4/S5 (#119–144)</button>
-      <button class="pill" data-series="CN S5">中文第 5 彈追加 (CN-1–8)</button>
+      <button class="pill active" id="seriesCycleBtn" data-series-cycle="1">全部彈數 (S1–S5) ↻</button>
     </div>
   </header>
 
@@ -1648,6 +1643,7 @@
     const list = getFilteredSortedCards();
     document.getElementById("countInfo").textContent = `顯示 ${list.length} / ${all.length} 張（已擁有 ${all.filter(c => c.owned).length} 張）`;
     updateFilterCycleBtn(all.length);
+    updateSeriesCycleBtn();
 
     renderComboBar();
     const grid = document.getElementById("cardGrid");
@@ -1953,12 +1949,29 @@
       render();
     }
   });
+  const SERIES_OPTIONS = [
+    { key: "all", label: "全部彈數 (S1–S5) ↻" },
+    { key: "S1", label: "第 1 彈 S1 (#1–60) ↻" },
+    { key: "S2", label: "第 2 彈 S2 (#61–98) ↻" },
+    { key: "S3", label: "第 3 彈 S3 (#99–118) ↻" },
+    { key: "S4/S5", label: "第 4/5 彈 S4/S5 (#119–144) ↻" },
+    { key: "CN S5", label: "中文第 5 彈追加 (CN-1–8) ↻" }
+  ];
+
+  function updateSeriesCycleBtn() {
+    const btn = document.getElementById("seriesCycleBtn");
+    if (!btn) return;
+    const opt = SERIES_OPTIONS.find(o => o.key === activeSeries) || SERIES_OPTIONS[0];
+    btn.textContent = opt.label;
+    btn.classList.add("active");
+  }
+
   document.getElementById("seriesBar").addEventListener("click", (e) => {
     const pill = e.target.closest(".pill");
-    if (!pill) return;
-    document.querySelectorAll("#seriesBar .pill").forEach(p => p.classList.remove("active"));
-    activeSeries = pill.dataset.series;
-    pill.classList.add("active");
+    if (!pill || pill.id !== "seriesCycleBtn") return;
+    const idx = SERIES_OPTIONS.findIndex(o => o.key === activeSeries);
+    const nextIdx = (idx + 1) % SERIES_OPTIONS.length;
+    activeSeries = SERIES_OPTIONS[nextIdx].key;
     render();
   });
 
