@@ -399,7 +399,7 @@
   }
   @media (max-width: 640px) {
     .barcode-box svg {
-      width: 90%;
+      width: 94.5%;
       max-width: 100%;
     }
   }
@@ -819,7 +819,6 @@
         <button class="btn" id="openImportBtn">匯入組合 / 資料</button>
         <button class="btn btn-primary" id="openExportBtn">匯出 HTML</button>
         <button class="btn" id="openPdfBtn">匯出 PDF</button>
-        <button class="btn" id="refreshAllImgsBtn">刷新圖片</button>
         <button class="btn" id="openAddBtn">+ 新增自訂卡片</button>
         <label class="theme-switch" title="切換深色 / 淺色模式">
           <input type="checkbox" id="themeToggleInput">
@@ -866,8 +865,6 @@
     <span id="countInfo">顯示 152 / 152 張（已擁有 11 張）</span>
     <span>提示：點擊卡片圖片可上傳實體相片（自動保存在此裝置）；點擊條碼可開啟全白防反光掃描模式。</span>
   </div>
-
-  <div id="refreshWebStatus" class="hint" style="display:none; margin:0 0 12px; padding:9px 12px; background:var(--surface); border-radius:10px; border:1px solid #38bdf8; color:var(--text);"></div>
 
   <div class="combo-bar" id="comboBar" style="display: block;">
     <div class="combo-bar-header">
@@ -1647,7 +1644,6 @@
           </div>
           <div class="card-actions">
             <button class="btn btn-sm" data-upload="${c.key}">上傳相片</button>
-            <button class="btn btn-sm" data-refresh-img="${c.key}">刷新圖片</button>
             <a class="btn btn-sm" style="text-decoration:none;" href="${googleImgSearchUrl(c)}" target="_blank" rel="noopener noreferrer">搜尋網圖</a>
             <button class="btn btn-sm ${comboDraftKeys.includes(c.key) ? "btn-combo" : ""}" data-toggle-combo="${c.key}">${comboDraftKeys.includes(c.key) ? "已選組合" : "加入組合"}</button>
             <button class="btn btn-sm" data-edit="${c.key}">編輯</button>
@@ -1713,11 +1709,6 @@
     const editEl = e.target.closest("[data-edit]");
     if (editEl) {
       openEditModal(editEl.dataset.edit);
-      return;
-    }
-    const refreshImgBtn = e.target.closest("[data-refresh-img]");
-    if (refreshImgBtn) {
-      refreshSingleCardImage(refreshImgBtn.dataset.refreshImg, refreshImgBtn);
       return;
     }
     const uploadEl = e.target.closest("[data-upload]");
@@ -2181,74 +2172,6 @@
       return null;
     }
   }
-
-  async function refreshSingleCardImage(k, btnEl) {
-    const c = getAllCards().find(x => x.key === k);
-    if (!c) return;
-    const origText = btnEl ? btnEl.textContent : "";
-    if (btnEl) { btnEl.disabled = true; btnEl.textContent = "載入中..."; }
-    const candidates = getWebImgCandidates(c).filter(u => /^https?:\/\//i.test(u));
-    let found = null;
-    for (const url of candidates) {
-      found = await fetchImageAsDataUrl(url);
-      if (found) break;
-    }
-    if (found) {
-      photoMap[k] = found;
-      store.set("mda_photos_v3", photoMap);
-      render();
-    } else {
-      if (btnEl) { btnEl.disabled = false; btnEl.textContent = origText; }
-      alert(`無法從網址抓取 #${c.id} ${c.nameZh} 的圖片（可能無網圖或網站限制 CORS），可改用「搜尋網圖」或「上傳相片」。`);
-    }
-  }
-
-  async function refreshAllWebImages(statusEl, triggerBtn, forceAll) {
-    const all = getAllCards();
-    const targets = forceAll
-      ? all
-      : all.filter(c => !(photoMap[c.key] && String(photoMap[c.key]).startsWith("data:")));
-    if (!targets.length) {
-      statusEl.style.display = "block";
-      statusEl.textContent = "所有卡片都已內嵌圖片。";
-      return;
-    }
-    if (triggerBtn) triggerBtn.disabled = true;
-    statusEl.style.display = "block";
-    let ok = 0, fail = 0;
-    const batchSize = 6;
-    for (let i = 0; i < targets.length; i += batchSize) {
-      const batch = targets.slice(i, i + batchSize);
-      statusEl.textContent = `正在從網址抓取並內嵌圖片：${Math.min(i, targets.length)} / ${targets.length}（成功 ${ok}、略過 ${fail}）...`;
-      await Promise.all(batch.map(async c => {
-        const candidates = getWebImgCandidates(c).filter(u => /^https?:\/\//i.test(u));
-        let found = null;
-        for (const url of candidates) {
-          found = await fetchImageAsDataUrl(url);
-          if (found) break;
-        }
-        if (found) {
-          photoMap[c.key] = found;
-          ok++;
-        } else {
-          fail++;
-        }
-      }));
-    }
-    store.set("mda_photos_v3", photoMap);
-    updateExportSummary();
-    render();
-    if (triggerBtn) triggerBtn.disabled = false;
-    statusEl.textContent = `完成！成功從網址內嵌 ${ok} 張圖片，${fail} 張無法直接抓取（CORS 或無網圖）。`;
-  }
-
-  document.getElementById("refreshAllImgsBtn").addEventListener("click", () => {
-    refreshAllWebImages(
-      document.getElementById("refreshWebStatus"),
-      document.getElementById("refreshAllImgsBtn"),
-      true
-    );
-  });
 
   document.getElementById("embedWebImgsBtn").addEventListener("click", async () => {
     const btn = document.getElementById("embedWebImgsBtn");
