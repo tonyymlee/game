@@ -1910,15 +1910,15 @@
   document.getElementById("sortSelect").addEventListener("change", render);
   const FILTER_OPTIONS = [
     { key: "all", label: (cnt) => `全部 (${cnt}) ↻` },
-    { key: "owned", label: () => "已擁有 ↻" },
-    { key: "fav", label: () => "收藏 ↻" },
-    { key: "top5", label: () => "TOP 5 最珍貴 ↻" },
     { key: "melee", label: () => "近戰 Melee ↻" },
     { key: "range", label: () => "遠程 Range ↻" },
     { key: "armor", label: () => "盔甲 Armor ↻" },
     { key: "skin", label: () => "外觀 Skin ↻" },
     { key: "pet", label: () => "寵物 Pet ↻" },
-    { key: "hero", label: () => "英雄 Hero ↻" }
+    { key: "hero", label: () => "英雄 Hero ↻" },
+    { key: "owned", label: () => "已擁有 ↻" },
+    { key: "fav", label: () => "收藏 ↻" },
+    { key: "top5", label: () => "TOP 5 最珍貴 ↻" }
   ];
 
   function updateFilterCycleBtn(totalCount) {
