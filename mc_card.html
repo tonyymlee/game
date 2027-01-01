@@ -665,16 +665,12 @@
   .theme-switch {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
     cursor: pointer;
     user-select: none;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 999px;
-    padding: 5px 12px 5px 6px;
-    font-size: 0.85rem;
-    font-weight: 600;
-    color: var(--text);
+    padding: 4px;
   }
   .theme-switch input {
     position: absolute;
@@ -894,10 +890,9 @@
         <h1>我的世界：地下城</h1>
       </div>
       <div class="header-actions">
-        <label class="theme-switch" title="切換深色 / 淺色模式">
+        <label class="theme-switch" title="切換深色 / 淺色模式" aria-label="切換深色 / 淺色模式">
           <input type="checkbox" id="themeToggleInput">
           <span class="theme-slider"></span>
-          <span class="theme-label" id="themeLabel">深色</span>
         </label>
       </div>
     </div>
@@ -2700,9 +2695,7 @@
       document.documentElement.removeAttribute("data-theme");
     }
     const input = document.getElementById("themeToggleInput");
-    const label = document.getElementById("themeLabel");
     if (input) input.checked = isLight;
-    if (label) label.textContent = isLight ? "淺色" : "深色";
   }
 
   let currentTheme = store.get("mda_theme_v1", "dark");
